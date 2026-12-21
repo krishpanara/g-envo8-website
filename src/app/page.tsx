@@ -22,6 +22,8 @@ import { CtaBanner, IconCard, Section, SectionHeading } from "@/components/secti
 import { ProcessSteps } from "@/components/sections/process-steps"
 import { SuiteShowcase } from "@/components/sections/suite-showcase"
 import { ArticleCard } from "@/components/sections/article-card"
+import { Illustration } from "@/components/sections/illustration"
+import { AccessibleInnovation, EnterpriseQuality, PartnershipPromise } from "@/components/sections/trust"
 import { services } from "@/lib/data/services"
 import { getProduct, productsByFamily } from "@/lib/data/products"
 import { industries } from "@/lib/data/industries"
@@ -161,6 +163,9 @@ export default function HomePage() {
           ))}
         </Reveal>
       </Section>
+
+      {/* ───────────── Accessible innovation ───────────── */}
+      <AccessibleInnovation />
 
       {/* ───────────── 3. SERVICES ───────────── */}
       <Section tone="mist" id="services">
@@ -331,16 +336,25 @@ export default function HomePage() {
             const Icon = ind.icon
             return (
               <StaggerItem key={ind.slug}>
-                <Link href={`/industries/${ind.slug}`} className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-[0_30px_60px_-30px_rgba(23,35,52,0.5)]">
-                  <div className="absolute inset-0 bg-navy opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <div className="bg-grid pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <div className="relative">
-                    <Icon className="size-8 text-brand" />
-                    <h3 className="mt-6 text-xl font-bold text-navy transition-colors group-hover:text-white">{ind.name}</h3>
+                <Link href={`/industries/${ind.slug}`} className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-[0_30px_60px_-30px_rgba(23,35,52,0.5)]">
+                  <Illustration
+                    src={ind.image.src}
+                    alt={ind.image.alt}
+                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                    className="aspect-[16/9] shrink-0"
+                    imageClassName="transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                  >
+                    <span className="absolute bottom-4 left-4 flex size-11 items-center justify-center rounded-xl bg-brand text-white shadow-lg shadow-brand/30"><Icon className="size-5" /></span>
+                  </Illustration>
+                  <div className="relative flex flex-1 flex-col p-7">
+                    <div className="absolute inset-0 bg-navy opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                    <div className="relative">
+                    <h3 className="text-xl font-bold text-navy transition-colors group-hover:text-white">{ind.name}</h3>
                     <p className="mt-2 text-[15px] text-slate-600 transition-colors group-hover:text-white/65">{ind.capabilities.join(" · ")}</p>
                     <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
                       Explore <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                     </span>
+                  </div>
                   </div>
                 </Link>
               </StaggerItem>
@@ -378,11 +392,17 @@ export default function HomePage() {
         </div>
       </Section>
 
+      {/* ───────────── Enterprise-grade quality ───────────── */}
+      <EnterpriseQuality tone="mist" />
+
       {/* ───────────── 8. APPROACH ───────────── */}
       <Section>
         <SectionHeading eyebrow="Our approach" title="Assess. Design. Transform." description="A proven, practical path from business challenge to measurable outcome." align="center" />
         <ProcessSteps steps={approach} />
       </Section>
+
+      {/* ───────────── Strategic partnership ───────────── */}
+      <PartnershipPromise />
 
       {/* ───────────── Insights ───────────── */}
       <Section tone="mist">

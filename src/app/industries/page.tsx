@@ -8,6 +8,7 @@ import { industries } from "@/lib/data/industries"
 import { getProduct } from "@/lib/data/products"
 import { getService } from "@/lib/data/services"
 import { cn } from "@/lib/utils"
+import { Illustration } from "@/components/sections/illustration"
 
 export const metadata: Metadata = {
   title: "Industries — Banking, Government, Retail, Telecom, Manufacturing & Healthcare",
@@ -46,8 +47,15 @@ export default function IndustriesPage() {
                     <div className="bg-grid absolute inset-0" />
                     <div className="absolute -right-16 -bottom-16 size-64 rounded-full bg-brand/25 blur-3xl" />
                     <div className="relative">
-                      <span className="flex size-14 items-center justify-center rounded-2xl bg-brand"><Icon className="size-7" /></span>
-                      <h2 className="mt-6 text-3xl font-extrabold">{ind.name}</h2>
+                      <Illustration
+                        src={ind.image.src}
+                        alt={ind.image.alt}
+                        sizes="(min-width: 1280px) 520px, (min-width: 1024px) 40vw, 100vw"
+                        className="mb-8 aspect-[16/9] rounded-2xl ring-1 ring-white/10"
+                      >
+                        <span className="absolute bottom-4 left-4 flex size-12 items-center justify-center rounded-xl bg-brand shadow-lg shadow-brand/30"><Icon className="size-6" /></span>
+                      </Illustration>
+                      <h2 className="text-3xl font-extrabold">{ind.name}</h2>
                       <p className="mt-4 text-lg text-white/70">{ind.summary}</p>
                       <div className="mt-6 flex flex-wrap gap-2">
                         {ind.capabilities.map((c) => <Pill key={c} tone="dark">{c}</Pill>)}

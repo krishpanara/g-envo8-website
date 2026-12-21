@@ -11,6 +11,8 @@ import {
 
 export type Service = {
   slug: string
+  /** Illustration (16:9, ideally 1600×900). Placeholders in /public/images — replace with real imagery anytime. */
+  image: { src: string; alt: string }
   title: string
   shortTitle: string
   icon: LucideIcon
@@ -30,6 +32,7 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "digital-transformation",
+    image: { src: "/images/services/digital-transformation.webp", alt: "Illustration of legacy system blocks transforming into modern connected modules" },
     title: "Enterprise Digital Transformation Advisory",
     shortTitle: "Digital Transformation",
     icon: Layers,
@@ -66,6 +69,7 @@ export const services: Service[] = [
   },
   {
     slug: "finops-cloud",
+    image: { src: "/images/services/finops-cloud.webp", alt: "Illustration of a cloud above falling cost bars and an efficiency gauge" },
     title: "FinOps & Cloud Optimization",
     shortTitle: "FinOps & Cloud",
     icon: Cloud,
@@ -102,6 +106,7 @@ export const services: Service[] = [
   },
   {
     slug: "ai-data-automation",
+    image: { src: "/images/services/ai-data-automation.webp", alt: "Illustration of automation gears connected to an AI neural network" },
     title: "AI, Data & Automation Consulting",
     shortTitle: "AI, Data & Automation",
     icon: BrainCircuit,
@@ -138,6 +143,7 @@ export const services: Service[] = [
   },
   {
     slug: "web3-advisory",
+    image: { src: "/images/services/web3-advisory.webp", alt: "Illustration of connected blockchain blocks protected by a security shield" },
     title: "Web3 Readiness & Digital Asset Advisory",
     shortTitle: "Web3 & Digital Assets",
     icon: Blocks,
@@ -173,6 +179,7 @@ export const services: Service[] = [
   },
   {
     slug: "fintech-payments",
+    image: { src: "/images/services/fintech-payments.webp", alt: "Illustration of a payment card, coins and a phone showing a QR payment" },
     title: "Fintech & Digital Payments Transformation",
     shortTitle: "Fintech & Payments",
     icon: CreditCard,
@@ -208,6 +215,7 @@ export const services: Service[] = [
   },
   {
     slug: "pmo",
+    image: { src: "/images/services/pmo.webp", alt: "Illustration of a checklist, a program timeline and a delivery health gauge" },
     title: "PMO-as-a-Service",
     shortTitle: "PMO-as-a-Service",
     icon: ClipboardCheck,
@@ -243,6 +251,7 @@ export const services: Service[] = [
   },
   {
     slug: "sme-acceleration",
+    image: { src: "/images/services/sme-acceleration.webp", alt: "Illustration of a small store, a growth dashboard and a growing plant" },
     title: "SME Digital Acceleration Programs",
     shortTitle: "SME Acceleration",
     icon: Sprout,

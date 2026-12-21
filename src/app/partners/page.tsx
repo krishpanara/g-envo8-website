@@ -6,6 +6,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
 import { CheckList, IconCard, PageHero, Section, SectionHeading } from "@/components/sections/primitives"
 import { ProcessSteps } from "@/components/sections/process-steps"
 import { InquiryForm } from "@/components/forms/inquiry-form"
+import { Illustration } from "@/components/sections/illustration"
 
 export const metadata: Metadata = {
   title: "Partners — Technology, Reseller & Strategic Partnerships",
@@ -34,6 +35,18 @@ export default function PartnersPage() {
             <Button asChild variant="brand" size="xl"><Link href="#apply">Become a G-enov8 Partner <ArrowRight /></Link></Button>
             <Button asChild variant="outline-light" size="xl"><Link href="#models">Partnership models</Link></Button>
           </>
+        }
+        aside={
+          <div className="relative hidden lg:block">
+            <div className="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-brand/15 blur-3xl" />
+            <Illustration
+              src="/images/partners/hero.webp"
+              alt="Illustration of two partner puzzle pieces connecting beside a globe with market locations"
+              preload
+              sizes="(min-width: 1280px) 600px, 45vw"
+              className="aspect-[16/10] rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)] ring-1 ring-white/15"
+            />
+          </div>
         }
       />
 

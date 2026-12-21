@@ -2,6 +2,8 @@ import { Factory, HeartPulse, Landmark, RadioTower, ShoppingBag, Building, type 
 
 export type Industry = {
   slug: string
+  /** Illustration (16:9, ideally 1600×900). Placeholders in /public/images — replace with real imagery anytime. */
+  image: { src: string; alt: string }
   name: string
   shortName: string
   icon: LucideIcon
@@ -16,6 +18,7 @@ export type Industry = {
 export const industries: Industry[] = [
   {
     slug: "banking-financial-services",
+    image: { src: "/images/industries/banking-financial-services.webp", alt: "Illustration of a bank, a payment card and a stack of coins" },
     name: "Banking, Financial Services & Insurance",
     shortName: "Banking & Financial Services",
     icon: Landmark,
@@ -32,6 +35,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "government-public-sector",
+    image: { src: "/images/industries/government-public-sector.webp", alt: "Illustration of a government building with citizens and a security shield" },
     name: "Government & Public Sector",
     shortName: "Government & Public Sector",
     icon: Building,
@@ -48,6 +52,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "retail-ecommerce",
+    image: { src: "/images/industries/retail-ecommerce.webp", alt: "Illustration of a storefront, a shopping cart and a mobile payment" },
     name: "Retail & E-commerce",
     shortName: "Retail & E-commerce",
     icon: ShoppingBag,
@@ -64,6 +69,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "telecommunications",
+    image: { src: "/images/industries/telecommunications.webp", alt: "Illustration of a telecom tower, cloud and network performance chart" },
     name: "Telecommunications",
     shortName: "Telecommunications",
     icon: RadioTower,
@@ -80,6 +86,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "manufacturing",
+    image: { src: "/images/industries/manufacturing.webp", alt: "Illustration of a factory with gears and production metrics" },
     name: "Manufacturing",
     shortName: "Manufacturing",
     icon: Factory,
@@ -96,6 +103,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "healthcare",
+    image: { src: "/images/industries/healthcare.webp", alt: "Illustration of a medical cross, a heart-rate monitor and a data protection shield" },
     name: "Healthcare",
     shortName: "Healthcare",
     icon: HeartPulse,

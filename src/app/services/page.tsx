@@ -3,11 +3,13 @@ import Link from "next/link"
 import { ArrowRight, Package } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Stagger, StaggerItem } from "@/components/motion/reveal"
-import { CheckList, CtaBanner, IconCard, PageHero, Section, SectionHeading } from "@/components/sections/primitives"
+import { CheckList, CtaBanner, PageHero, Section, SectionHeading } from "@/components/sections/primitives"
 import { ProcessSteps } from "@/components/sections/process-steps"
 import { InquiryDialog } from "@/components/forms/inquiry-dialog"
 import { engagementProcess, flagshipPackages, services } from "@/lib/data/services"
 import { ctas } from "@/lib/site"
+import { EnterpriseQuality } from "@/components/sections/trust"
+import { Illustration } from "@/components/sections/illustration"
 
 export const metadata: Metadata = {
   title: "Services — Technology Consulting & Digital Transformation",
@@ -39,7 +41,32 @@ export default function ServicesPage() {
             const Icon = s.icon
             return (
               <StaggerItem key={s.slug} className={i === 6 ? "lg:col-start-2" : undefined}>
-                <IconCard icon={<Icon />} meta={`Practice 0${i + 1}`} title={s.title} description={s.description} href={`/services/${s.slug}`} />
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_30px_60px_-30px_rgba(23,35,52,0.45)]"
+                >
+                  <Illustration
+                    src={s.image.src}
+                    alt={s.image.alt}
+                    sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+                    className="aspect-[16/9] shrink-0"
+                    imageClassName="transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                  >
+                    <span className="absolute top-4 left-4 rounded-full border border-white/15 bg-navy-950/60 px-3 py-1 text-[11px] font-semibold tracking-wide text-white uppercase backdrop-blur-md">
+                      Practice 0{i + 1}
+                    </span>
+                    <span className="absolute bottom-4 left-4 flex size-11 items-center justify-center rounded-xl bg-brand text-white shadow-lg shadow-brand/30 [&_svg]:size-5">
+                      <Icon />
+                    </span>
+                  </Illustration>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="text-lg font-bold text-navy transition-colors group-hover:text-brand">{s.title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{s.description}</p>
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-brand">
+                      Explore practice <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </Link>
               </StaggerItem>
             )
           })}
@@ -92,6 +119,8 @@ export default function ServicesPage() {
           ))}
         </Stagger>
       </Section>
+
+      <EnterpriseQuality />
 
       <CtaBanner />
     </>

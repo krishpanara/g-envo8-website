@@ -6,6 +6,8 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
 import { CtaBanner, PageHero, Section, SectionHeading } from "@/components/sections/primitives"
 import { businessStructure, differentiators, mission, vision } from "@/lib/data/company"
 import { ctas, site } from "@/lib/site"
+import { AccessibleInnovation, PartnershipPromise } from "@/components/sections/trust"
+import { Illustration } from "@/components/sections/illustration"
 
 export const metadata: Metadata = {
   title: "About Us — Bridging Enterprise Transformation and Inclusive Digital Growth",
@@ -52,13 +54,19 @@ export default function AboutPage() {
             </div>
           </Reveal>
           <Reveal delay={0.15} className="grid grid-cols-2 gap-4">
+            <Illustration
+              src="/images/about/overview.webp"
+              alt="Illustration of G-enov8’s connected advisory, technology and growth capabilities"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="col-span-2 aspect-[16/9] rounded-3xl ring-1 ring-navy/10"
+            />
             {[
               { k: "Advise", v: "Strategy, governance & transformation" },
               { k: "Design", v: "Architecture, systems & roadmaps" },
               { k: "Develop", v: "SaaS, software & integrations" },
               { k: "Support", v: "Implementation, PMO & optimization" },
             ].map((x, i) => (
-              <div key={x.k} className={`rounded-3xl p-7 ${i === 0 || i === 3 ? "bg-navy text-white" : "border border-navy/10 bg-mist"}`}>
+              <div key={x.k} className={`rounded-3xl p-6 ${i === 0 || i === 3 ? "bg-navy text-white" : "border border-navy/10 bg-mist"}`}>
                 <p className={`font-heading text-3xl font-extrabold ${i === 0 || i === 3 ? "text-brand" : "text-navy"}`}>{x.k}</p>
                 <p className={`mt-3 text-sm ${i === 0 || i === 3 ? "text-white/65" : "text-slate-600"}`}>{x.v}</p>
               </div>
@@ -110,6 +118,9 @@ export default function AboutPage() {
         </Stagger>
       </Section>
 
+      {/* Accessible innovation */}
+      <AccessibleInnovation />
+
       {/* Business structure */}
       <Section tone="mist">
         <SectionHeading
@@ -137,6 +148,9 @@ export default function AboutPage() {
           ))}
         </Stagger>
       </Section>
+
+      {/* Strategic partnership */}
+      <PartnershipPromise showCta={false} />
 
       {/* Leadership */}
       <Section>

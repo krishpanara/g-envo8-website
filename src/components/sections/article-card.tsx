@@ -1,25 +1,41 @@
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, Clock } from "lucide-react"
 import { formatDate, type Article } from "@/lib/data/insights"
 import { cn } from "@/lib/utils"
 
-const coverTones = [
-  "from-[#1e2d42] via-[#172334] to-[#0e1622]",
-  "from-[#2a1a10] via-[#172334] to-[#0e1622]",
-  "from-[#13263d] via-[#172334] to-[#22180f]",
-]
-
-export function ArticleCover({ article, className, large }: { article: Pick<Article, "category" | "slug">; className?: string; large?: boolean }) {
-  const tone = coverTones[article.slug.length % coverTones.length]
+export function ArticleCover({
+  article,
+  className,
+  large,
+  preload,
+  sizes = "(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw",
+}: {
+  article: Pick<Article, "category" | "cover">
+  className?: string
+  large?: boolean
+  /** Preload above-the-fold covers (e.g. the featured article). */
+  preload?: boolean
+  sizes?: string
+}) {
   return (
-    <div className={cn("relative overflow-hidden bg-gradient-to-br", tone, className)}>
-      <div className="bg-grid absolute inset-0 opacity-80" />
-      <div className="absolute -right-10 -bottom-16 size-48 rounded-full bg-brand/40 blur-3xl transition-transform duration-500 group-hover:scale-125" />
-      <svg viewBox="0 0 200 100" className="absolute inset-0 size-full opacity-40" preserveAspectRatio="none" aria-hidden>
-        <path d="M0,70 C30,60 50,75 80,50 C110,25 140,45 170,30 L200,20" fill="none" stroke="#F47721" strokeWidth="0.8" />
-        <path d="M0,85 C40,80 70,90 110,70 C150,50 170,60 200,50" fill="none" stroke="white" strokeOpacity="0.3" strokeWidth="0.5" />
-      </svg>
-      <span className={cn("absolute top-4 left-4 rounded-full bg-white/10 px-3 py-1 font-medium text-white backdrop-blur", large ? "text-sm" : "text-[11px]")}>
+    <div className={cn("relative overflow-hidden bg-navy", className)}>
+      <Image
+        src={article.cover.src}
+        alt={article.cover.alt}
+        fill
+        sizes={sizes}
+        preload={preload}
+        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+      />
+      {/* keeps the category label readable on any image */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy-950/45 via-transparent to-transparent" />
+      <span
+        className={cn(
+          "absolute top-4 left-4 rounded-full border border-white/15 bg-navy-950/55 px-3 py-1 font-medium text-white backdrop-blur-md",
+          large ? "text-sm" : "text-[11px]"
+        )}
+      >
         {article.category}
       </span>
     </div>

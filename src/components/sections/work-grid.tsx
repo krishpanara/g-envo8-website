@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
 import { ArrowRight, FlaskConical } from "lucide-react"
@@ -41,16 +42,23 @@ export function WorkGrid({ items, categories, productNames }: { items: WorkItem[
               transition={{ duration: 0.35 }}
               className="flex flex-col overflow-hidden rounded-3xl border border-navy/10 bg-white"
             >
-              <div className="relative overflow-hidden bg-navy p-7 text-white">
-                <div className="bg-grid absolute inset-0" />
+              <div className="group/cover relative flex min-h-80 flex-col justify-between overflow-hidden bg-navy p-7 text-white">
+                <Image
+                  src={w.image.src}
+                  alt={w.image.alt}
+                  fill
+                  sizes="(min-width: 1024px) 600px, 100vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover/cover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/55 to-navy-950/20" />
                 <div className="relative flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand/15 px-3 py-1 text-xs font-semibold text-brand">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">
                     <FlaskConical className="size-3.5" /> {w.label}
                   </span>
-                  <span className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/70">{w.industry}</span>
-                  <span className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/70">{w.category}</span>
+                  <span className="rounded-full border border-white/20 bg-navy-950/50 px-3 py-1 text-xs text-white/85 backdrop-blur">{w.industry}</span>
+                  <span className="rounded-full border border-white/20 bg-navy-950/50 px-3 py-1 text-xs text-white/85 backdrop-blur">{w.category}</span>
                 </div>
-                <h3 className="relative mt-4 text-2xl font-bold">{w.title}</h3>
+                <h3 className="relative mt-24 text-2xl font-bold [text-shadow:0_2px_12px_rgba(0,0,0,0.4)]">{w.title}</h3>
               </div>
               <div className="grid flex-1 gap-0 sm:grid-cols-2">
                 <Block step="01" title="Business challenge" text={w.challenge} />

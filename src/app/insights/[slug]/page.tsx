@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight, Clock, Mail } from "lucide-react"
@@ -25,7 +26,13 @@ export async function generateMetadata({ params }: PageProps<"/insights/[slug]">
     title: a.title,
     description: a.excerpt,
     alternates: { canonical: `/insights/${a.slug}` },
-    openGraph: { type: "article", title: a.title, description: a.excerpt, publishedTime: a.date },
+    openGraph: {
+      type: "article",
+      title: a.title,
+      description: a.excerpt,
+      publishedTime: a.date,
+      images: [{ url: a.cover.src, width: 1600, height: 900, alt: a.cover.alt }],
+    },
   }
 }
 
@@ -44,6 +51,7 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
     "@type": "Article",
     headline: article.title,
     description: article.excerpt,
+    image: `${site.url}${article.cover.src}`,
     datePublished: article.date,
     author: { "@type": "Organization", name: article.author.name },
     publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/brand/logo-dark.png` } },
@@ -53,7 +61,7 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="relative overflow-hidden bg-navy-950 pt-36 pb-16 text-white sm:pt-44">
+      <section className="relative overflow-hidden bg-navy-950 pt-36 pb-36 text-white sm:pt-44 sm:pb-48">
         <div className="bg-grid mask-fade-b pointer-events-none absolute inset-0" />
         <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-brand/20 blur-[120px]" />
         <div className="container-page relative max-w-4xl">
@@ -78,6 +86,14 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
           </Reveal>
         </div>
       </section>
+
+      {/* Cover image */}
+      <div className="container-page relative z-10 -mt-24 max-w-5xl sm:-mt-36">
+        {/* Not animated: this is the page's main (LCP) image and should paint immediately. */}
+        <div className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-navy shadow-[0_40px_80px_-40px_rgba(23,35,52,0.6)] ring-1 ring-white/10">
+          <Image src={article.cover.src} alt={article.cover.alt} fill preload sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" />
+        </div>
+      </div>
 
       <Section className="py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_300px]">

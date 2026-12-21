@@ -10,6 +10,7 @@ import { industryBySlug } from "@/lib/forms"
 import { getIndustry, industries } from "@/lib/data/industries"
 import { getService } from "@/lib/data/services"
 import { getProduct } from "@/lib/data/products"
+import { Illustration } from "@/components/sections/illustration"
 
 export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.slug }))
@@ -43,12 +44,20 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         description={ind.summary}
         actions={<Button asChild variant="brand" size="xl"><Link href="#inquire">Request a Consultation <ArrowRight /></Link></Button>}
         aside={
-          <div className="hidden justify-center lg:flex">
-            <div className="relative flex size-72 items-center justify-center">
-              <div className="absolute inset-0 rounded-full border border-dashed border-white/15 animate-[spin_50s_linear_infinite]" />
-              <div className="absolute inset-12 rounded-full bg-brand/20 blur-2xl" />
-              <span className="relative flex size-28 items-center justify-center rounded-[2rem] bg-brand shadow-[0_30px_60px_-15px_rgba(244,119,33,0.7)]"><Icon className="size-12 text-white" /></span>
-            </div>
+          <div className="relative hidden lg:block">
+            <div className="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-brand/15 blur-3xl" />
+            <Illustration
+              src={ind.image.src}
+              alt={ind.image.alt}
+              preload
+              sizes="(min-width: 1280px) 600px, 45vw"
+              className="aspect-[16/10] rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)] ring-1 ring-white/15"
+            >
+              <span className="absolute bottom-5 left-5 flex items-center gap-3 rounded-2xl border border-white/15 bg-navy-950/70 py-2 pr-4 pl-2 text-sm font-semibold text-white backdrop-blur-md">
+                <span className="flex size-10 items-center justify-center rounded-xl bg-brand"><Icon className="size-5" /></span>
+                {ind.shortName}
+              </span>
+            </Illustration>
           </div>
         }
       >

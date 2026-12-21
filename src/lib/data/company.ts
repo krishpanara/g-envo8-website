@@ -34,3 +34,88 @@ export const vision =
 
 export const mission =
   "To help enterprises and institutions modernize operations, optimize technology investments, adopt AI and emerging technologies, and build inclusive digital ecosystems through cost-effective, secure and future-ready digital solutions."
+
+/* ─────────────── Strategic technology partnership ─────────────── */
+
+/** Shown under the headline “We don’t just deliver technology. We work alongside your organization.” */
+export const partnershipPromiseDetail =
+  "Together, we identify opportunities, design solutions, implement change and support sustainable growth — as one accountable partner from the first conversation to long-term success."
+
+/** Full-lifecycle engagement: what G-enov8 does beyond selling software. */
+export const partnershipLifecycle = [
+  { key: "advise", title: "Advise", text: "Clarify priorities, risks and the opportunities worth pursuing." },
+  { key: "design", title: "Design", text: "Shape the architecture, roadmap and operating model that fit." },
+  { key: "develop", title: "Develop", text: "Build and configure platforms and custom solutions." },
+  { key: "integrate", title: "Integrate", text: "Connect new capabilities with the systems you already run." },
+  { key: "implement", title: "Implement", text: "Lead rollout, adoption and change with your teams." },
+  { key: "support", title: "Support", text: "Optimize, maintain and scale as your organization grows." },
+] as const
+
+/* ─────────────── Accessible innovation ─────────────── */
+
+export const accessibleInnovation = {
+  statement: "Advanced technology should not be a privilege reserved for large corporations.",
+  promise:
+    "G-enov8 makes enterprise-grade innovation more accessible, practical and achievable for businesses of every size.",
+  meaning:
+    "That is the real meaning behind “Enterprise-Grade Solutions. Without the Enterprise Price Tag.” Not cheaper technology — the same standards of quality, without the excess cost and complexity that keep good ideas out of reach.",
+  audiences: [
+    {
+      key: "enterprise",
+      title: "For enterprises",
+      text: "Modernize without paying for complexity you will never use. Invest where it creates measurable value.",
+    },
+    {
+      key: "sme",
+      title: "For SMEs and cooperatives",
+      text: "Take your first confident digital steps — payments, systems and tools once only big companies could afford.",
+    },
+    {
+      key: "institution",
+      title: "For institutions",
+      text: "Extend better digital services to the citizens, members and communities who depend on you.",
+    },
+  ],
+  principles: [
+    { title: "Right-sized, never stripped-down", text: "Enterprise standards, scaled to your stage and budget." },
+    { title: "Start small, grow with confidence", text: "Modular platforms let you begin with what matters most." },
+    { title: "Practical over impressive", text: "We prioritize what your people will actually use." },
+  ],
+} as const
+
+/* ─────────────── Enterprise-grade quality ───────────────
+ * Practices G-enov8 applies in delivery. Keep these statements factual:
+ * add named certifications, SLAs or compliance attestations only once obtained.
+ */
+export const enterpriseQuality = [
+  {
+    key: "architecture",
+    title: "Scalable, modular architecture",
+    text: "Cloud-ready, modular solutions designed to start focused and scale with your users, data and operations.",
+  },
+  {
+    key: "security",
+    title: "Security & data protection",
+    text: "Role-based access, secure development practices and privacy-conscious data handling built in from day one.",
+  },
+  {
+    key: "integration",
+    title: "Integration & interoperability",
+    text: "API-first design that connects with your existing systems, payment rails and data sources.",
+  },
+  {
+    key: "governance",
+    title: "Governance & implementation discipline",
+    text: "PMO-grade planning, clear accountability, risk management and executive reporting on every engagement.",
+  },
+  {
+    key: "continuity",
+    title: "Business continuity & support",
+    text: "Backup, recovery and ongoing support planning so critical operations keep running after go-live.",
+  },
+  {
+    key: "quality",
+    title: "Quality assurance & testing",
+    text: "Structured functional, integration and user-acceptance testing before anything reaches your teams.",
+  },
+] as const

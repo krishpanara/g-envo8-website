@@ -30,7 +30,7 @@ export default function InsightsPage() {
         {/* Featured */}
         <Reveal>
           <Link href={`/insights/${featured.slug}`} className="group grid overflow-hidden rounded-[2rem] border border-navy/10 bg-white transition hover:shadow-[0_40px_80px_-40px_rgba(23,35,52,0.45)] lg:grid-cols-2">
-            <ArticleCover article={featured} className="min-h-72" large />
+            <ArticleCover article={featured} className="aspect-[16/9] lg:aspect-auto lg:min-h-80" large preload sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw" />
             <div className="flex flex-col p-8 sm:p-12">
               <span className="w-fit rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">Featured</span>
               <h2 className="mt-5 text-2xl leading-tight font-extrabold text-navy transition group-hover:text-brand sm:text-3xl">{featured.title}</h2>

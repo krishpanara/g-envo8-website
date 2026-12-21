@@ -17,6 +17,8 @@ export type Article = {
   excerpt: string
   date: string // ISO
   readTime: string
+  /** Cover image (16:9, ideally 1600×900). Placeholder illustrations live in /public/insights — replace with real imagery anytime. */
+  cover: { src: string; alt: string }
   featured?: boolean
   author: { name: string; role: string }
   related: { service?: string; product?: string }
@@ -28,6 +30,7 @@ const team = { name: "G-enov8 Insights Team", role: "Technology & Strategy" }
 export const articles: Article[] = [
   {
     slug: "ai-readiness-before-ai-adoption",
+    cover: { src: "/insights/ai-readiness-before-ai-adoption.webp", alt: "Illustration of an AI readiness gauge beside a neural network" },
     title: "AI Readiness Comes Before AI Adoption: Five Questions Every Leadership Team Should Ask",
     category: "AI & Intelligent Automation",
     excerpt: "Most AI programs stall not because of the technology, but because the organization was not ready. Here is how to assess readiness before you invest.",
@@ -53,6 +56,7 @@ export const articles: Article[] = [
   },
   {
     slug: "finops-is-a-team-sport",
+    cover: { src: "/insights/finops-is-a-team-sport.webp", alt: "Illustration of a cloud above cost bars trending down, with a stack of coins" },
     title: "FinOps Is a Team Sport: Building Cloud Cost Accountability Across Finance and Engineering",
     category: "FinOps & Cloud Optimization",
     excerpt: "Cloud cost optimization fails when it is treated as a one-off cleanup. Sustainable savings come from shared accountability.",
@@ -73,6 +77,7 @@ export const articles: Article[] = [
   },
   {
     slug: "qr-payments-merchant-activation",
+    cover: { src: "/insights/qr-payments-merchant-activation.webp", alt: "Illustration of a storefront connected to a phone showing a QR payment" },
     title: "From Sign-Up to Active Use: Why Merchant Activation Matters More Than Merchant Count",
     category: "Fintech & Digital Payments",
     excerpt: "Onboarding numbers look good in reports, but inclusive digital payments depend on merchants who actually transact.",
@@ -91,6 +96,7 @@ export const articles: Article[] = [
   },
   {
     slug: "sme-digitization-starts-small",
+    cover: { src: "/insights/sme-digitization-starts-small.webp", alt: "Illustration of a laptop growth dashboard beside a growing plant" },
     title: "SME Digitization Starts Small: Practical First Steps for Micro and Small Businesses",
     category: "SME Digitization",
     excerpt: "Digital transformation is not only for large enterprises. For SMEs, the right first steps can unlock growth quickly.",
@@ -109,6 +115,7 @@ export const articles: Article[] = [
   },
   {
     slug: "transformation-roadmaps-that-work",
+    cover: { src: "/insights/transformation-roadmaps-that-work.webp", alt: "Illustration of a transformation roadmap with completed milestones and a goal flag" },
     title: "Transformation Roadmaps That Actually Get Delivered",
     category: "Enterprise Digital Transformation",
     excerpt: "A roadmap is only as good as the governance behind it. How to connect strategy, funding and execution.",
@@ -127,6 +134,7 @@ export const articles: Article[] = [
   },
   {
     slug: "web3-separating-signal-from-noise",
+    cover: { src: "/insights/web3-separating-signal-from-noise.webp", alt: "Illustration of connected isometric blockchain blocks" },
     title: "Web3 Readiness: Separating Signal From Noise",
     category: "Web3 & Emerging Technologies",
     excerpt: "Blockchain can create real value in the right contexts. A disciplined readiness approach helps organizations find them.",
@@ -145,6 +153,7 @@ export const articles: Article[] = [
   },
   {
     slug: "consulting-and-saas-together",
+    cover: { src: "/insights/consulting-and-saas-together.webp", alt: "Illustration of advisory and platform circles overlapping into a shared outcome" },
     title: "Why Advisory and Platforms Work Better Together",
     category: "Business & Technology Strategy",
     excerpt: "Strategy without execution stalls; tools without strategy disappoint. Integrated delivery closes the gap.",

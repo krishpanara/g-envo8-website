@@ -11,6 +11,7 @@ import { InquiryForm } from "@/components/forms/inquiry-form"
 import { engagementProcess, getService, services } from "@/lib/data/services"
 import { getProduct } from "@/lib/data/products"
 import { getIndustry } from "@/lib/data/industries"
+import { Illustration } from "@/components/sections/illustration"
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }))
@@ -52,22 +53,26 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           </>
         }
         aside={
-          <div className="relative mx-auto hidden aspect-square w-full max-w-sm items-center justify-center lg:flex">
-            <div className="absolute inset-0 animate-[spin_40s_linear_infinite] rounded-full border border-dashed border-white/15" />
-            <div className="absolute inset-10 rounded-full border border-white/10" />
-            <div className="absolute inset-20 rounded-full bg-brand/20 blur-2xl" />
-            <span className="relative flex size-32 items-center justify-center rounded-[2rem] bg-brand text-white shadow-[0_30px_60px_-15px_rgba(244,119,33,0.7)]">
-              <Icon className="size-14" />
-            </span>
-            {service.keywords.map((k, i) => (
-              <span
-                key={k}
-                className="absolute rounded-full border border-white/10 bg-navy/80 px-3 py-1.5 text-xs text-white/80 backdrop-blur"
-                style={{ top: `${[8, 46, 82][i] ?? 50}%`, left: `${[58, 0, 50][i] ?? 0}%` }}
-              >
-                {k}
+          <div className="relative hidden lg:block">
+            <div className="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-brand/15 blur-3xl" />
+            <Illustration
+              src={service.image.src}
+              alt={service.image.alt}
+              preload
+              sizes="(min-width: 1280px) 600px, 45vw"
+              className="aspect-[16/10] rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)] ring-1 ring-white/15"
+            >
+              <span className="absolute top-5 left-5 flex size-11 items-center justify-center rounded-xl bg-brand text-white shadow-lg shadow-brand/30">
+                <Icon className="size-5" />
               </span>
-            ))}
+            </Illustration>
+            <div className="relative mt-5 flex flex-wrap gap-2">
+              {service.keywords.map((k) => (
+                <span key={k} className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-white/80">
+                  {k}
+                </span>
+              ))}
+            </div>
           </div>
         }
       />

@@ -8,6 +8,7 @@ import { ProductMockup } from "@/components/sections/product-mockup"
 import { productFamilies, productsByFamily, getProduct, type ProductFamily } from "@/lib/data/products"
 import { ctas } from "@/lib/site"
 import { cn } from "@/lib/utils"
+import { EnterpriseQuality } from "@/components/sections/trust"
 
 export const metadata: Metadata = {
   title: "Solutions & Products — GEN Suite SaaS, ERP, CRM, E-commerce, IoT & GIS",
@@ -103,6 +104,8 @@ export default function SolutionsPage() {
           </Reveal>
         </div>
       </Section>
+
+      <EnterpriseQuality />
 
       <CtaBanner
         title="See GEN Suite in action."

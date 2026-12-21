@@ -6,6 +6,8 @@
  */
 export type WorkItem = {
   slug: string
+  /** Illustration (16:9, ideally 1600×900). Placeholders in /public/images — replace with real imagery anytime. */
+  image: { src: string; alt: string }
   title: string
   category: string
   industry: string
@@ -30,6 +32,7 @@ export const workCategories = [
 export const workItems: WorkItem[] = [
   {
     slug: "bank-merchant-enablement",
+    image: { src: "/images/work/bank-merchant-enablement.webp", alt: "Illustration of a bank connected to a QR payment phone and a community store" },
     title: "Community merchant enablement for a financial institution",
     category: "Digital payments",
     industry: "Banking & Financial Services",
@@ -43,6 +46,7 @@ export const workItems: WorkItem[] = [
   },
   {
     slug: "enterprise-finops",
+    image: { src: "/images/work/enterprise-finops.webp", alt: "Illustration of multiple clouds feeding a cost dashboard with spend trending down" },
     title: "Multi-cloud cost governance for a digital enterprise",
     category: "Enterprise transformation",
     industry: "Telecommunications",
@@ -56,6 +60,7 @@ export const workItems: WorkItem[] = [
   },
   {
     slug: "public-sector-pmo",
+    image: { src: "/images/work/public-sector-pmo.webp", alt: "Illustration of a government building beside a program timeline board" },
     title: "Transformation PMO for a multi-agency program",
     category: "Enterprise transformation",
     industry: "Government & Public Sector",
@@ -69,6 +74,7 @@ export const workItems: WorkItem[] = [
   },
   {
     slug: "distributor-erp-commerce",
+    image: { src: "/images/work/distributor-erp-commerce.webp", alt: "Illustration of inventory boxes, an ERP screen and a B2B ordering cart" },
     title: "ERP and B2B ordering for a multi-branch distributor",
     category: "Software development",
     industry: "Retail & E-commerce",
@@ -82,6 +88,7 @@ export const workItems: WorkItem[] = [
   },
   {
     slug: "factory-iot",
+    image: { src: "/images/work/factory-iot.webp", alt: "Illustration of a factory with connected sensors streaming telemetry to a dashboard" },
     title: "Connected equipment monitoring for a manufacturer",
     category: "System integration",
     industry: "Manufacturing",
@@ -95,6 +102,7 @@ export const workItems: WorkItem[] = [
   },
   {
     slug: "sme-cooperative-program",
+    image: { src: "/images/work/sme-cooperative-program.webp", alt: "Illustration of cooperative members, a small store and a growing plant" },
     title: "Digitization program for cooperative members",
     category: "SME acceleration",
     industry: "Cooperatives & SMEs",
