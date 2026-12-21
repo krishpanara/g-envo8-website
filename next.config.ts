@@ -1,17 +1,17 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
+  // Tailwind CSS is processed through postcss.config.mjs (works with Turbopack and webpack).
+  // Earlier drafts of the sitemap used these URLs; keep them working.
+  async redirects() {
+    return [
+      { source: "/services/ai-automation", destination: "/services/ai-data-automation", permanent: true },
+      { source: "/solutions/gen-suite", destination: "/solutions#gen-suite", permanent: true },
+      { source: "/about", destination: "/about-us", permanent: true },
+    ]
   },
-};
+}
 
-export default nextConfig;
+export default nextConfig

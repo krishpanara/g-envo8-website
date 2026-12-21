@@ -1,0 +1,104 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { ArrowRight, Globe2, Handshake, Network, Plug, Repeat, Rocket, Store, TrendingUp } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
+import { CheckList, IconCard, PageHero, Section, SectionHeading } from "@/components/sections/primitives"
+import { ProcessSteps } from "@/components/sections/process-steps"
+import { InquiryForm } from "@/components/forms/inquiry-form"
+
+export const metadata: Metadata = {
+  title: "Partners — Technology, Reseller & Strategic Partnerships",
+  description:
+    "Partner with G-enov8 Technologies: technology and integration partnerships, reseller and channel programs, strategic alliances and business development partnerships — in the Philippines and internationally.",
+  alternates: { canonical: "/partners" },
+}
+
+const types = [
+  { icon: <Plug />, title: "Technology partnerships", description: "Integrate your platform with GEN Suite and G-enov8 solutions to deliver more complete outcomes for clients." },
+  { icon: <Store />, title: "Reseller & channel partnerships", description: "Offer GEN Suite platforms and G-enov8 business systems to your customers and markets." },
+  { icon: <Network />, title: "Strategic alliances", description: "Co-create programs and solutions for enterprises, institutions, government and SMEs." },
+  { icon: <TrendingUp />, title: "Business development partnerships", description: "Collaborate on joint go-to-market, referrals and new market entry." },
+]
+
+export default function PartnersPage() {
+  return (
+    <>
+      <PageHero
+        crumbs={[{ label: "Partners" }]}
+        eyebrow="Partnerships"
+        title={<>Building Technology Partnerships. <span className="text-gradient-brand">Creating Greater Business Opportunities.</span></>}
+        description="G-enov8 collaborates with like-minded technology and growth providers and experts to expand access to innovative solutions and create sustainable business opportunities."
+        actions={
+          <>
+            <Button asChild variant="brand" size="xl"><Link href="#apply">Become a G-enov8 Partner <ArrowRight /></Link></Button>
+            <Button asChild variant="outline-light" size="xl"><Link href="#models">Partnership models</Link></Button>
+          </>
+        }
+      />
+
+      <Section id="models">
+        <SectionHeading eyebrow="Partnership models" title="Ways to partner with G-enov8." align="center" />
+        <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {types.map((t) => (
+            <StaggerItem key={t.title}>
+              <IconCard icon={t.icon} title={t.title} description={t.description} />
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </Section>
+
+      <Section tone="navy">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <SectionHeading
+            tone="dark"
+            eyebrow="Why partner with us"
+            title="Grow together across the Philippines and beyond."
+            description="We combine consulting relationships, a growing product ecosystem and on-the-ground market knowledge — and we welcome international partners."
+            className="mb-0"
+          />
+          <Stagger className="grid gap-4 sm:grid-cols-2">
+            {[
+              { icon: <Handshake />, t: "Access to enterprise, government and SME clients" },
+              { icon: <Rocket />, t: "Joint solutions with GEN Suite platforms" },
+              { icon: <Globe2 />, t: "Philippine home market, international outlook" },
+              { icon: <Repeat />, t: "Recurring SaaS and services opportunities" },
+            ].map((b) => (
+              <StaggerItem key={b.t}>
+                <div className="flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                  <span className="text-brand [&_svg]:size-6">{b.icon}</span>
+                  <p className="font-medium text-white/85">{b.t}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
+      </Section>
+
+      <Section>
+        <SectionHeading eyebrow="How it works" title="From application to joint success." align="center" />
+        <ProcessSteps
+          steps={[
+            { title: "Apply", description: "Tell us about your company, offering and proposed partnership." },
+            { title: "Fit review", description: "We assess alignment, markets and mutual opportunities." },
+            { title: "Launch", description: "Agreement, enablement and a joint plan to grow together." },
+          ]}
+        />
+      </Section>
+
+      <Section tone="mist" id="apply">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr]">
+          <Reveal>
+            <p className="eyebrow"><span className="h-px w-6 bg-brand" />Partnership inquiry</p>
+            <h2 className="mt-4 text-3xl font-extrabold text-navy sm:text-4xl">Become a G-enov8 Partner.</h2>
+            <p className="mt-4 text-lg text-slate-600">Partners from any country are welcome. Share your details and proposal, and our partnerships team will be in touch.</p>
+            <CheckList className="mt-8" items={["International partner inquiries welcome", "Technology, reseller, referral and alliance models", "Response within five business days"]} />
+          </Reveal>
+          <Reveal delay={0.1} className="rounded-3xl bg-white p-6 shadow-sm sm:p-10">
+            <InquiryForm variant="partner" defaultInquiryType="Strategic partnership" />
+          </Reveal>
+        </div>
+      </Section>
+    </>
+  )
+}
