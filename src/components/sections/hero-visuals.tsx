@@ -81,9 +81,9 @@ export function HeroDashboard() {
         <ProductMockup name="GEN Suite" mockup={heroMockup} />
       </motion.div>
 
-      <FloatingCard className="-top-6 -left-4 sm:-left-10" delay={0.9} icon={<BrainCircuit className="size-4" />} label="AI readiness score" value="68 / 100" />
-      <FloatingCard className="top-1/3 -right-3 sm:-right-8" delay={1.1} icon={<TrendingDown className="size-4" />} label="Cloud waste identified" value="$21.7K / mo" floatOffset={-8} />
-      <FloatingCard className="-bottom-2 left-6 sm:left-12" delay={1.3} icon={<QrCode className="size-4" />} label="Merchants activated" value="+1,204 this month" floatOffset={10} />
+      <FloatingCard className="-top-10 left-2 sm:-top-6 sm:-left-10" delay={0.9} icon={<BrainCircuit className="size-4" />} label="AI readiness score" value="68 / 100" />
+      <FloatingCard className="top-1/3 -right-8 hidden sm:flex" delay={1.1} icon={<TrendingDown className="size-4" />} label="Cloud waste identified" value="$21.7K / mo" floatOffset={-8} />
+      <FloatingCard className="-bottom-2 left-12 hidden sm:flex" delay={1.3} icon={<QrCode className="size-4" />} label="Merchants activated" value="+1,204 this month" floatOffset={10} />
       <FloatingCard className="right-10 -bottom-8 hidden sm:flex" delay={1.5} icon={<ShieldCheck className="size-4" />} label="Governance" value="All controls passing" floatOffset={-6} />
     </motion.div>
   )

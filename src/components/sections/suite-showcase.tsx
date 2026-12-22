@@ -22,8 +22,8 @@ export function SuiteShowcase({ items }: { items: ShowcaseItem[] }) {
   const [active, setActive] = useState(0)
   const item = items[active]
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
-      <div role="tablist" aria-label="GEN Suite platforms" className="flex flex-col gap-2">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+      <div role="tablist" aria-label="GEN Suite platforms" className="flex min-w-0 flex-col gap-2">
         {items.map((p, i) => {
           const on = i === active
           return (
@@ -34,7 +34,7 @@ export function SuiteShowcase({ items }: { items: ShowcaseItem[] }) {
               onClick={() => setActive(i)}
               onMouseEnter={() => setActive(i)}
               className={cn(
-                "group relative overflow-hidden rounded-2xl border p-5 text-left transition-colors duration-300",
+                "group relative w-full min-w-0 overflow-hidden rounded-2xl border p-4 sm:p-5 text-left transition-colors duration-300",
                 on ? "border-brand/40 bg-white/[0.06]" : "border-white/10 bg-transparent hover:bg-white/[0.03]"
               )}
             >
@@ -51,7 +51,7 @@ export function SuiteShowcase({ items }: { items: ShowcaseItem[] }) {
               <AnimatePresence initial={false}>
                 {on && (
                   <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}>
-                    <p className="pt-3 text-[15px] leading-relaxed text-white/70">{p.summary}</p>
+                    <p className="pt-3 text-sm sm:text-[15px] leading-relaxed text-white/70">{p.summary}</p>
                     <Link href={`/solutions/${p.slug}`} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:gap-2.5 transition-all">
                       Explore {p.name} <ArrowRight className="size-4" />
                     </Link>
@@ -63,7 +63,7 @@ export function SuiteShowcase({ items }: { items: ShowcaseItem[] }) {
         })}
       </div>
 
-      <div className="relative lg:pt-4">
+      <div className="relative min-w-0 lg:pt-4">
         <AnimatePresence mode="wait">
           <motion.div
             key={item.slug}

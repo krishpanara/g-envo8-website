@@ -88,6 +88,12 @@
 }
 
 @layer base {
+  /* A grid with no column template sizes its implicit track to content, so long
+     nowrap text (selects, chips) can push it past a phone screen. Default to one
+     shrinkable column; grid-cols-* utilities still override this. */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   * {
     @apply border-border outline-ring/50;
   }

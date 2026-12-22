@@ -56,7 +56,7 @@ export function ConsentAndAnalytics() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 40, opacity: 0 }}
             transition={{ duration: 0.4, ease: "easeOut", delay: 0.8 }}
-            className="fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-xl rounded-2xl border border-navy/10 bg-white p-5 shadow-[0_30px_60px_-20px_rgba(23,35,52,0.4)] sm:left-6 sm:right-auto"
+            className="fixed inset-x-4 bottom-4 z-40 mx-auto max-w-xl rounded-2xl border border-navy/10 bg-white p-5 shadow-[0_30px_60px_-20px_rgba(23,35,52,0.4)] sm:left-6 sm:right-auto"
             role="dialog"
             aria-label="Cookie consent"
           >

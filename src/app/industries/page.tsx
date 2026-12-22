@@ -55,7 +55,7 @@ export default function IndustriesPage() {
                       >
                         <span className="absolute bottom-4 left-4 flex size-12 items-center justify-center rounded-xl bg-brand shadow-lg shadow-brand/30"><Icon className="size-6" /></span>
                       </Illustration>
-                      <h2 className="text-3xl font-extrabold">{ind.name}</h2>
+                      <h2 className="text-[clamp(1.6rem,7.5vw,1.875rem)] font-extrabold [overflow-wrap:anywhere]">{ind.name}</h2>
                       <p className="mt-4 text-lg text-white/70">{ind.summary}</p>
                       <div className="mt-6 flex flex-wrap gap-2">
                         {ind.capabilities.map((c) => <Pill key={c} tone="dark">{c}</Pill>)}

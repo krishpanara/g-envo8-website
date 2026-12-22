@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { AnimatePresence, motion } from "framer-motion"
-import { ArrowRight, ChevronDown, Menu } from "lucide-react"
+import { ArrowRight, ChevronDown, Menu, Sparkles, X } from "lucide-react"
 import { Logo } from "@/components/brand"
 import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { cn } from "@/lib/utils"
 import { ctas, mainNav } from "@/lib/site"
@@ -130,22 +130,40 @@ export function Header({ menus, icons }: { menus: MegaMenus; icons: Record<strin
                 <Menu className="size-5" />
               </button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-full overflow-y-auto border-l-0 p-0 sm:max-w-md">
+            <SheetContent
+              side="right"
+              showCloseButton={false}
+              onOpenAutoFocus={(e) => e.preventDefault()}
+              className="flex h-dvh w-full flex-col gap-0 border-l-0 p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-md"
+            >
               <SheetTitle className="sr-only">Navigation</SheetTitle>
-              <div className="flex h-20 items-center border-b px-6">
+              <div className="flex h-18 shrink-0 items-center justify-between border-b border-navy/10 px-5">
                 <Logo className="h-9" />
+                <SheetClose asChild>
+                  <button
+                    type="button"
+                    aria-label="Close menu"
+                    className="inline-flex size-11 items-center justify-center rounded-xl border border-navy/15 text-navy transition-colors hover:bg-mist"
+                  >
+                    <X className="size-5" />
+                  </button>
+                </SheetClose>
               </div>
-              <nav aria-label="Mobile" className="px-4 py-4">
-                <Link href="/" className="block rounded-lg px-3 py-3 text-base font-semibold text-navy hover:bg-mist">
-                  Home
-                </Link>
-                <Accordion type="single" collapsible>
-                  {mainNav.map((item) => {
+
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+                <nav aria-label="Mobile" className="px-3 py-3">
+                  {[{ title: "Home", href: "/" }, ...mainNav].map((item) => {
                     const key = megaKeys[item.href]
+                    const active = isActive(item.href)
+                    const row = cn(
+                      "relative flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left text-[17px] font-semibold transition-colors",
+                      active ? "bg-brand/[0.07] text-brand" : "text-navy hover:bg-mist"
+                    )
                     if (!key)
                       return (
-                        <Link key={item.href} href={item.href} className="block rounded-lg px-3 py-3 text-base font-semibold text-navy hover:bg-mist">
+                        <Link key={item.href} href={item.href} className={row} aria-current={active ? "page" : undefined}>
                           {item.title}
+                          {active && <span className="size-1.5 rounded-full bg-brand" />}
                         </Link>
                       )
                     const links =
@@ -155,28 +173,63 @@ export function Header({ menus, icons }: { menus: MegaMenus; icons: Record<strin
                           ? menus.industries
                           : [...menus.suite, ...menus.systems, ...menus.digital]
                     return (
-                      <AccordionItem key={item.href} value={item.href} className="border-none">
-                        <AccordionTrigger className="rounded-lg px-3 py-3 text-base font-semibold text-navy hover:bg-mist hover:no-underline">
-                          {item.title}
-                        </AccordionTrigger>
-                        <AccordionContent className="pb-2">
-                          <Link href={item.href} className="block px-6 py-2 text-sm font-semibold text-brand">
-                            View all {labels[key].toLowerCase()} →
-                          </Link>
-                          {links.map((l) => (
-                            <Link key={l.href} href={l.href} className="block px-6 py-2 text-[15px] text-slate-600 hover:text-navy">
-                              {l.title}
-                            </Link>
-                          ))}
-                        </AccordionContent>
-                      </AccordionItem>
+                      <Accordion key={item.href} type="single" collapsible>
+                        <AccordionItem value={item.href} className="border-none">
+                          <AccordionTrigger className={cn(row, "items-center border-0 hover:no-underline focus-visible:ring-2 focus-visible:ring-brand/40 **:data-[slot=accordion-trigger-icon]:size-5 **:data-[slot=accordion-trigger-icon]:text-current")}>
+                            {item.title}
+                          </AccordionTrigger>
+                          <AccordionContent className="pt-1 pb-3 [&_a]:no-underline">
+                            <div className="ml-6 border-l border-navy/10 pl-2">
+                              {links.map((l) => (
+                                <Link
+                                  key={l.href}
+                                  href={l.href}
+                                  className={cn(
+                                    "flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] transition-colors",
+                                    pathname === l.href ? "bg-mist font-semibold text-navy" : "text-slate-600 hover:bg-mist hover:text-navy"
+                                  )}
+                                >
+                                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand [&_svg]:size-4">
+                                    {icons[l.icon]}
+                                  </span>
+                                  <span className="min-w-0 leading-snug">{l.title}</span>
+                                </Link>
+                              ))}
+                              <Link href={item.href} className="mt-1 flex items-center gap-1.5 px-3 py-2.5 text-sm font-semibold text-brand">
+                                View all {labels[key].toLowerCase()} <ArrowRight className="size-4" />
+                              </Link>
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
                     )
                   })}
-                </Accordion>
-              </nav>
-              <div className="space-y-3 border-t p-6">
+                </nav>
+
+                <div className="px-5 pb-5">
+                  <Link
+                    href={ctas.exploreAi.href}
+                    className="group relative block overflow-hidden rounded-2xl bg-navy p-5 text-white"
+                  >
+                    <span className="pointer-events-none absolute -top-10 -right-10 size-32 rounded-full bg-brand/30 blur-2xl" aria-hidden />
+                    <span className="relative inline-flex items-center gap-1.5 rounded-full bg-brand/15 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-brand uppercase">
+                      <Sparkles className="size-3.5" /> Enterprise AI
+                    </span>
+                    <span className="relative mt-3 block font-heading text-lg leading-snug font-bold">
+                      Make your business smarter with Enterprise AI.
+                    </span>
+                    <span className="relative mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-all group-hover:gap-2.5">
+                      {ctas.exploreAi.label} <ArrowRight className="size-4" />
+                    </span>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="shrink-0 space-y-2.5 border-t border-navy/10 bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
                 <Button asChild variant="brand" size="lg" className="w-full">
-                  <Link href={ctas.consultation.href}>{ctas.consultation.label}</Link>
+                  <Link href={ctas.consultation.href}>
+                    {ctas.consultation.label} <ArrowRight />
+                  </Link>
                 </Button>
                 <Button asChild variant="outline-navy" size="lg" className="w-full">
                   <Link href={ctas.demo.href}>{ctas.demo.label}</Link>

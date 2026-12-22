@@ -95,7 +95,7 @@ export function PageHero({
                 {eyebrow}
               </p>
             )}
-            <h1 className="mt-5 max-w-4xl text-4xl leading-[1.05] font-extrabold sm:text-5xl lg:text-6xl">{title}</h1>
+            <h1 className="mt-5 max-w-4xl text-[clamp(1.9rem,8.4vw,2.25rem)] leading-[1.05] [overflow-wrap:anywhere] font-extrabold sm:text-5xl lg:text-6xl">{title}</h1>
             {description && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/70 sm:text-xl">{description}</p>}
             {actions && <div className="mt-9 flex flex-wrap gap-3">{actions}</div>}
             {children}
