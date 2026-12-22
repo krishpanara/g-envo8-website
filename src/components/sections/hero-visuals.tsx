@@ -81,9 +81,29 @@ export function HeroDashboard() {
         <ProductMockup name="GEN Suite" mockup={heroMockup} />
       </motion.div>
 
-      <FloatingCard className="-top-10 left-2 sm:-top-6 sm:-left-10" delay={0.9} icon={<BrainCircuit className="size-4" />} label="AI readiness score" value="68 / 100" />
+      <FloatingCard className="-top-6 -left-10 hidden sm:flex" delay={0.9} icon={<BrainCircuit className="size-4" />} label="AI readiness score" value="68 / 100" />
       <FloatingCard className="top-1/3 -right-8 hidden sm:flex" delay={1.1} icon={<TrendingDown className="size-4" />} label="Cloud waste identified" value="$21.7K / mo" floatOffset={-8} />
       <FloatingCard className="-bottom-2 left-12 hidden sm:flex" delay={1.3} icon={<QrCode className="size-4" />} label="Merchants activated" value="+1,204 this month" floatOffset={10} />
+      {/* Phones: no room to float, so the key signals sit in a tidy row below. */}
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.9, duration: 0.5 }}
+        className="mt-5 grid grid-cols-2 gap-3 sm:hidden"
+      >
+        {[
+          { icon: <BrainCircuit className="size-4" />, label: "AI readiness", value: "68 / 100" },
+          { icon: <TrendingDown className="size-4" />, label: "Cloud waste", value: "$21.7K / mo" },
+        ].map((s) => (
+          <div key={s.label} className="flex min-w-0 items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] p-3">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand text-white">{s.icon}</span>
+            <span className="min-w-0">
+              <span className="block truncate text-[10px] text-white/50">{s.label}</span>
+              <span className="block truncate text-sm font-bold text-white">{s.value}</span>
+            </span>
+          </div>
+        ))}
+      </motion.div>
       <FloatingCard className="right-10 -bottom-8 hidden sm:flex" delay={1.5} icon={<ShieldCheck className="size-4" />} label="Governance" value="All controls passing" floatOffset={-6} />
     </motion.div>
   )

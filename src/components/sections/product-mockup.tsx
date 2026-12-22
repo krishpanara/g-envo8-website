@@ -50,7 +50,7 @@ export function ProductMockup({ name, mockup, className, compact }: { name: stri
                   transition={{ delay: 0.15 + i * 0.1 }}
                   className="rounded-xl border border-white/5 bg-white/[0.04] p-2.5 sm:p-3"
                 >
-                  <p className="truncate text-[10px] text-white/45">{k.label}</p>
+                  <p className="line-clamp-2 min-h-[2.4em] text-[10px] leading-tight text-white/45 sm:line-clamp-none sm:min-h-0 sm:truncate sm:leading-normal">{k.label}</p>
                   <p className="mt-1 truncate font-heading text-sm font-bold text-white sm:text-base">{k.value}</p>
                   {k.delta && <p className={cn("text-[10px] font-semibold", k.delta.startsWith("-") && !k.label.toLowerCase().includes("spend") && !k.label.toLowerCase().includes("risk") ? "text-red-400" : "text-emerald-400")}>{k.delta}</p>}
                 </motion.div>

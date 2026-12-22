@@ -156,7 +156,7 @@ export function Header({ menus, icons }: { menus: MegaMenus; icons: Record<strin
                     const key = megaKeys[item.href]
                     const active = isActive(item.href)
                     const row = cn(
-                      "relative flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left text-[17px] font-semibold transition-colors",
+                      "relative flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left font-sans text-[17px] font-semibold tracking-normal transition-colors",
                       active ? "bg-brand/[0.07] text-brand" : "text-navy hover:bg-mist"
                     )
                     if (!key)
@@ -175,7 +175,7 @@ export function Header({ menus, icons }: { menus: MegaMenus; icons: Record<strin
                     return (
                       <Accordion key={item.href} type="single" collapsible>
                         <AccordionItem value={item.href} className="border-none">
-                          <AccordionTrigger className={cn(row, "items-center border-0 hover:no-underline focus-visible:ring-2 focus-visible:ring-brand/40 **:data-[slot=accordion-trigger-icon]:size-5 **:data-[slot=accordion-trigger-icon]:text-current")}>
+                          <AccordionTrigger className={cn(row, "items-center border-0 hover:no-underline aria-expanded:bg-mist focus-visible:ring-2 focus-visible:ring-brand/40 **:data-[slot=accordion-trigger-icon]:size-5 **:data-[slot=accordion-trigger-icon]:text-current")}>
                             {item.title}
                           </AccordionTrigger>
                           <AccordionContent className="pt-1 pb-3 [&_a]:no-underline">
