@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { AlertTriangle, ArrowRight, Target, TrendingUp } from "lucide-react"
+import { AlertTriangle, ArrowRight, ShieldCheck, Target, TrendingUp } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
 import { CheckList, CtaBanner, PageHero, Pill, Section, SectionHeading } from "@/components/sections/primitives"
@@ -12,6 +12,8 @@ import { engagementProcess, getService, services } from "@/lib/data/services"
 import { getProduct } from "@/lib/data/products"
 import { getIndustry } from "@/lib/data/industries"
 import { Illustration } from "@/components/sections/illustration"
+import { AiCapabilityGrid } from "@/components/sections/enterprise-ai"
+import { aiPositioning } from "@/lib/data/ai"
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }))
@@ -38,6 +40,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   const relatedProducts = service.products.map(getProduct).filter((p) => !!p)
   const relatedIndustries = service.industries.map(getIndustry).filter((i) => !!i)
   const lead = relatedProducts[0]
+  const isAi = service.slug === "enterprise-ai"
 
   return (
     <>
@@ -75,7 +78,18 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             </div>
           </div>
         }
-      />
+      >
+        {isAi && (
+          <div className="mt-9">
+            <p className="font-heading text-xl font-bold text-brand sm:text-2xl">{aiPositioning.marketTagline}</p>
+            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Enterprise AI capabilities">
+              {aiPositioning.strip.map((t) => (
+                <li key={t} className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm text-white/80">{t}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </PageHero>
 
       {/* Challenges */}
       <Section>
@@ -95,6 +109,25 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       </Section>
 
       {/* Capabilities */}
+      {isAi ? (
+        <Section tone="mist">
+          <SectionHeading
+            eyebrow="Our capabilities"
+            title="Five Enterprise AI capabilities."
+            description="From strategy to production: each capability can be engaged on its own or combined into an end-to-end AI program."
+          />
+          <AiCapabilityGrid />
+          <Reveal className="mt-6 flex flex-col gap-4 rounded-2xl border border-navy/10 bg-white p-6 sm:flex-row sm:items-center sm:p-7">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-navy text-brand"><ShieldCheck className="size-6" /></span>
+            <div>
+              <p className="font-heading text-lg font-bold text-navy">Responsible AI governance, built into every engagement</p>
+              <p className="mt-1 text-[15px] leading-relaxed text-slate-600">
+                Clear acceptable-use policies, human review for high-impact decisions, privacy and security controls, and ongoing monitoring of quality and risk.
+              </p>
+            </div>
+          </Reveal>
+        </Section>
+      ) : (
       <Section tone="mist">
         <SectionHeading eyebrow="Our capabilities" title="Services and capabilities." />
         <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -109,6 +142,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           ))}
         </Stagger>
       </Section>
+      )}
 
       {/* Target clients & outcomes */}
       <Section>
@@ -190,7 +224,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <CheckList className="mt-8" items={["No-obligation initial consultation", "Response within two business days", "Philippine and international clients welcome"]} />
           </Reveal>
           <Reveal delay={0.1} className="rounded-3xl border border-navy/10 bg-white p-6 shadow-[0_30px_60px_-30px_rgba(23,35,52,0.25)] sm:p-10">
-            <InquiryForm variant="consultation" defaultInquiryType="Consulting services" defaultInterest={service.title} submitLabel="Request a Consultation" />
+            <InquiryForm variant="consultation" defaultInquiryType={isAi ? "Enterprise AI consultation" : "Consulting services"} defaultInterest={service.title} submitLabel="Request a Consultation" />
           </Reveal>
         </div>
       </Section>

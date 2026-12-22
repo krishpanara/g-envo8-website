@@ -8,11 +8,12 @@ import { businessStructure, differentiators, mission, vision } from "@/lib/data/
 import { ctas, site } from "@/lib/site"
 import { AccessibleInnovation, PartnershipPromise } from "@/components/sections/trust"
 import { Illustration } from "@/components/sections/illustration"
+import { TechnologyPillars } from "@/components/sections/enterprise-ai"
 
 export const metadata: Metadata = {
   title: "About Us — Bridging Enterprise Transformation and Inclusive Digital Growth",
   description:
-    "G-enov8 Technologies is a next-generation technology consulting, systems design and SaaS solutions company based in Taguig City, Philippines, serving enterprises, institutions, government and SMEs.",
+    "G-enov8 Technologies is an Enterprise AI and digital transformation partner: a technology consulting, systems design and SaaS solutions company based in Taguig City, Philippines, serving enterprises, institutions, government and SMEs.",
   alternates: { canonical: "/about-us" },
 }
 
@@ -23,7 +24,7 @@ export default function AboutPage() {
         crumbs={[{ label: "About Us" }]}
         eyebrow="About G-enov8"
         title={<>Bridging Enterprise Transformation and <span className="text-gradient-brand">Inclusive Digital Growth.</span></>}
-        description="A next-generation technology consulting, systems design and SaaS solutions company — making enterprise innovation accessible."
+        description="An Enterprise AI and digital transformation partner: technology consulting, systems design and SaaS solutions that make enterprise innovation accessible."
         actions={
           <>
             <Button asChild variant="brand" size="xl"><Link href="/partners#apply">Partner With G-enov8 <ArrowRight /></Link></Button>
@@ -38,17 +39,23 @@ export default function AboutPage() {
           <Reveal>
             <p className="eyebrow"><span className="h-px w-6 bg-brand" />Company overview</p>
             <h2 className="mt-4 text-3xl font-extrabold text-navy sm:text-4xl">{site.positioning}</h2>
+            <p className="mt-3 font-heading text-lg font-semibold text-brand">{site.brandMessage}</p>
             <div className="mt-6 space-y-5 text-lg leading-relaxed text-slate-600">
               <p>
-                G-enov8 Technologies is a next-generation technology consulting, systems design and SaaS solutions company.
+                G-enov8 Technologies is a next-generation technology consulting, systems design and SaaS solutions company, and an{" "}
+                <strong className="font-semibold text-navy">Enterprise AI &amp; Digital Transformation Partner</strong>.
+              </p>
+              <p>
+                We help organizations adopt, integrate and maximize the value of artificial intelligence, automation and emerging technologies through strategic
+                consulting, intelligent platforms and practical business solutions.
               </p>
               <p>
                 We help enterprises, financial institutions, government agencies, cooperatives and SMEs accelerate digital transformation through practical,
                 scalable and future-ready technology.
               </p>
               <p>
-                We bridge enterprise innovation and inclusive economic growth through expertise in technology governance, FinOps, cloud optimization, AI
-                enablement, digital payments and Web3 readiness — delivering enterprise-grade solutions without the excessive cost and complexity
+                We bridge enterprise innovation and inclusive economic growth through expertise in Enterprise AI and intelligent automation, technology
+                governance, FinOps, cloud optimization, digital payments and Web3 readiness — delivering enterprise-grade solutions without the excessive cost and complexity
                 traditionally associated with enterprise technology.
               </p>
             </div>
@@ -121,11 +128,21 @@ export default function AboutPage() {
       {/* Accessible innovation */}
       <AccessibleInnovation />
 
-      {/* Business structure */}
+      {/* Technology portfolio */}
       <Section tone="mist">
         <SectionHeading
+          eyebrow="Our technology portfolio"
+          title="Four technology pillars. Enterprise AI leads."
+          description="AI is our leading differentiator, while cloud, digital platforms and emerging technologies remain the complementary capabilities that make it work."
+        />
+        <TechnologyPillars />
+      </Section>
+
+      {/* Business structure */}
+      <Section>
+        <SectionHeading
           eyebrow="Our business structure"
-          title="Three integrated pillars. One accountable partner."
+          title="Three integrated teams. One accountable partner."
           description="Advisory, engineering and growth teams work as one — so strategy, technology and impact stay connected."
         />
         <Stagger className="grid gap-5 lg:grid-cols-3">
@@ -133,7 +150,7 @@ export default function AboutPage() {
             <StaggerItem key={p.title}>
               <div className="h-full overflow-hidden rounded-3xl border border-navy/10 bg-white">
                 <div className={`p-7 ${i === 1 ? "bg-brand text-white" : "bg-navy text-white"}`}>
-                  <p className="font-heading text-sm font-semibold tracking-widest opacity-70">PILLAR 0{i + 1}</p>
+                  <p className="font-heading text-sm font-semibold tracking-widest opacity-70">TEAM 0{i + 1}</p>
                   <h3 className="mt-2 text-2xl font-bold">{p.title}</h3>
                 </div>
                 <ul className="divide-y divide-navy/5 p-3">

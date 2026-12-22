@@ -42,12 +42,16 @@ export type Product = {
   useCases: string[]
   services: string[]
   mockup: Mockup
+  /** Marks the lead product of its family (shown first, with extra prominence). */
+  flagship?: boolean
+  /** Product maturity shown on the product page, e.g. for platforms still in development. */
+  status?: { label: string; detail: string }
 }
 
 export const productFamilies: Record<ProductFamily, { title: string; description: string; href: string }> = {
   "gen-suite": {
     title: "GEN Suite",
-    description: "Five flagship SaaS platforms for intelligent business growth.",
+    description: "Five flagship SaaS platforms for intelligent business growth, led by GEN AIQ for enterprise AI.",
     href: "/solutions#gen-suite",
   },
   "business-systems": {
@@ -64,6 +68,58 @@ export const productFamilies: Record<ProductFamily, { title: string; description
 
 export const products: Product[] = [
   // ───────────────────────── GEN Suite ─────────────────────────
+  {
+    slug: "gen-aiq",
+    name: "GEN AIQ",
+    family: "gen-suite",
+    category: "Enterprise AI Platform",
+    icon: BrainCircuit,
+    flagship: true,
+    tagline: "Adopt, operationalize and govern enterprise AI from one platform.",
+    summary: "AI readiness and use-case management, enterprise knowledge assistants, intelligent document and workflow automation, AI-assisted insights and built-in governance.",
+    description:
+      "GEN AIQ is the flagship AI platform of the GEN Suite. It is designed to take organizations from AI curiosity to governed, measurable adoption: prioritizing the right use cases, putting enterprise knowledge to work through secure AI assistants, automating document-heavy workflows and tracking adoption with governance built in.",
+    // TODO: confirm the current development stage with the GEN AIQ product team before launch.
+    status: {
+      label: "In development · Demonstrations on request",
+      detail:
+        "GEN AIQ is being developed in phases. Guided demonstrations and pilot discussions are available on request; capability availability, deployment options and timelines are confirmed during scoping.",
+    },
+    challenges: [
+      "No clear view of AI readiness or where to start",
+      "Scattered AI experiments without prioritization",
+      "Organizational knowledge locked in documents and inboxes",
+      "Document-heavy processes that slow operations",
+      "AI adoption without governance or audit trails",
+      "No way to measure whether AI is delivering value",
+    ],
+    features: [
+      { title: "AI readiness & use-case portfolio", description: "Score readiness across data, skills, process and governance, then rank use cases by value and feasibility." },
+      { title: "Enterprise knowledge assistants", description: "Secure assistants that answer questions from your approved policies, manuals and documents using retrieval-augmented generation." },
+      { title: "Intelligent document processing", description: "Extract, classify and validate information from forms, invoices, applications and correspondence." },
+      { title: "Workflow automation", description: "Design automations that combine AI, business rules and human review for high-volume processes." },
+      { title: "AI-assisted insights & reporting", description: "Summaries, trend explanations and narrative reports on top of operational data." },
+      { title: "Governance & adoption tracking", description: "Role-based access, approvals, usage monitoring, audit trails and adoption metrics across teams." },
+    ],
+    users: ["CIOs, CTOs and digital leaders", "Operations and process owners", "Customer service and shared-services teams", "Risk, compliance and governance teams", "HR and learning teams"],
+    industries: ["banking-financial-services", "government-public-sector", "healthcare", "manufacturing", "telecommunications", "retail-ecommerce"],
+    benefits: ["Confident, prioritized AI investment", "Faster processing of routine, document-heavy work", "Institutional knowledge available when people need it", "Responsible, auditable AI adoption", "Visibility of AI usage and value"],
+    useCases: [
+      "Policy, HR and operations knowledge assistants",
+      "Invoice, claims and application document processing",
+      "Customer inquiry triage and response drafting",
+      "AI-assisted management reporting",
+      "Enterprise AI readiness and adoption programs",
+    ],
+    services: ["enterprise-ai", "digital-transformation"],
+    mockup: {
+      kpis: [{ label: "AI readiness", value: "68/100", delta: "+9" }, { label: "Use cases", value: "37" }, { label: "Automations live", value: "11" }],
+      chart: "donut",
+      chartTitle: "Readiness by pillar",
+      listTitle: "Top use cases",
+      rows: [{ label: "Policy knowledge assistant", meta: "In pilot", status: "info" }, { label: "Invoice processing", meta: "High value", status: "good" }, { label: "Credit memo drafting", meta: "Governance review", status: "warn" }],
+    },
+  },
   {
     slug: "gen-pulse",
     name: "GEN Pulse",
@@ -192,38 +248,6 @@ export const products: Product[] = [
       rows: [{ label: "Cohort A · Retail", meta: "86% complete", status: "good" }, { label: "Cohort B · Food", meta: "54% complete", status: "info" }, { label: "Cohort C · Services", meta: "Starting", status: "warn" }],
     },
   },
-  {
-    slug: "gen-aiq",
-    name: "GEN AIQ",
-    family: "gen-suite",
-    category: "Enterprise AI Adoption Platform",
-    icon: BrainCircuit,
-    tagline: "Measure readiness. Prioritize use cases. Adopt AI responsibly.",
-    summary: "AI readiness scoring, process automation workflows, knowledge management and AI adoption support.",
-    description:
-      "GEN AIQ guides organizations from AI curiosity to measurable adoption. It scores readiness, helps prioritize use cases, supports automation workflows and knowledge management, and tracks adoption with governance built in.",
-    challenges: ["No clear view of AI readiness", "Scattered AI experiments without prioritization", "Organizational knowledge locked in documents", "AI adoption without governance"],
-    features: [
-      { title: "AI readiness scoring", description: "Assess data, skills, process and governance readiness." },
-      { title: "Use-case prioritization", description: "Rank opportunities by value and feasibility." },
-      { title: "Process automation workflows", description: "Design and deploy intelligent automation." },
-      { title: "Knowledge management", description: "Make institutional knowledge searchable and usable." },
-      { title: "Adoption tracking", description: "Monitor usage and outcomes across teams." },
-      { title: "Governance controls", description: "Policies, approvals and audit trails for AI." },
-    ],
-    users: ["CIOs and digital leaders", "Operations and process owners", "Risk and compliance teams", "HR and learning teams"],
-    industries: ["banking-financial-services", "healthcare", "government-public-sector", "manufacturing"],
-    benefits: ["Confident, prioritized AI investment", "Faster automation of routine work", "Accessible institutional knowledge", "Responsible, auditable AI"],
-    useCases: ["Enterprise AI readiness programs", "Back-office automation", "Policy and knowledge assistants"],
-    services: ["ai-data-automation", "digital-transformation"],
-    mockup: {
-      kpis: [{ label: "AI readiness", value: "68/100", delta: "+9" }, { label: "Use cases", value: "37" }, { label: "Automations live", value: "11" }],
-      chart: "donut",
-      chartTitle: "Readiness by pillar",
-      listTitle: "Top use cases",
-      rows: [{ label: "Invoice processing", meta: "High value", status: "good" }, { label: "Customer email triage", meta: "In pilot", status: "info" }, { label: "Credit memo drafting", meta: "Governance review", status: "warn" }],
-    },
-  },
   // ───────────────────────── Business Systems ─────────────────────────
   {
     slug: "gen-core",
@@ -248,7 +272,7 @@ export const products: Product[] = [
     industries: ["manufacturing", "retail-ecommerce", "healthcare"],
     benefits: ["One source of operational truth", "Faster close and reporting", "Lower inventory costs", "Scalable as you grow"],
     useCases: ["Replacing spreadsheets and legacy accounting", "Multi-branch consolidation", "Manufacturing cost control"],
-    services: ["digital-transformation", "ai-data-automation"],
+    services: ["digital-transformation", "enterprise-ai"],
     mockup: {
       kpis: [{ label: "Revenue (MTD)", value: "₱12.8M", delta: "+7.2%" }, { label: "Stock value", value: "₱4.1M" }, { label: "Open POs", value: "58" }],
       chart: "bar",
@@ -280,7 +304,7 @@ export const products: Product[] = [
     industries: ["banking-financial-services", "retail-ecommerce", "telecommunications"],
     benefits: ["Higher conversion rates", "Predictable pipeline", "Consistent customer experience", "Less admin for sales teams"],
     useCases: ["B2B sales pipeline management", "Branch-based relationship management", "Customer service desks"],
-    services: ["ai-data-automation", "digital-transformation"],
+    services: ["enterprise-ai", "digital-transformation"],
     mockup: {
       kpis: [{ label: "Pipeline", value: "$1.26M", delta: "+14%" }, { label: "Win rate", value: "31%" }, { label: "Hot leads", value: "46" }],
       chart: "pipeline",
@@ -377,7 +401,7 @@ export const products: Product[] = [
     industries: ["manufacturing", "telecommunications", "government-public-sector"],
     benefits: ["Reduced downtime", "Lower maintenance costs", "Real-time operational visibility", "Data for continuous improvement"],
     useCases: ["Smart factory monitoring", "Cold-chain temperature tracking", "Fleet and asset tracking"],
-    services: ["ai-data-automation", "digital-transformation"],
+    services: ["enterprise-ai", "digital-transformation"],
     mockup: {
       kpis: [{ label: "Devices online", value: "1,284" }, { label: "Uptime", value: "99.2%", delta: "+0.6%" }, { label: "Active alerts", value: "7" }],
       chart: "area",
@@ -409,7 +433,7 @@ export const products: Product[] = [
     industries: ["government-public-sector", "telecommunications", "retail-ecommerce"],
     benefits: ["Better planning decisions", "Efficient field operations", "Unified spatial view", "Insight into location trends"],
     useCases: ["Disaster-risk and infrastructure planning", "Network coverage analysis", "Retail site selection"],
-    services: ["digital-transformation", "ai-data-automation"],
+    services: ["digital-transformation", "enterprise-ai"],
     mockup: {
       kpis: [{ label: "Assets mapped", value: "26,410" }, { label: "Field teams", value: "38" }, { label: "Coverage", value: "94%", delta: "+3%" }],
       chart: "map",

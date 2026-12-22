@@ -10,6 +10,7 @@ import {
   Layers,
   Lightbulb,
   Rocket,
+  Sparkles,
   Sprout,
   Store,
   Workflow,
@@ -24,6 +25,7 @@ import { SuiteShowcase } from "@/components/sections/suite-showcase"
 import { ArticleCard } from "@/components/sections/article-card"
 import { Illustration } from "@/components/sections/illustration"
 import { AccessibleInnovation, EnterpriseQuality, PartnershipPromise } from "@/components/sections/trust"
+import { EnterpriseAiSection } from "@/components/sections/enterprise-ai"
 import { services } from "@/lib/data/services"
 import { getProduct, productsByFamily } from "@/lib/data/products"
 import { industries } from "@/lib/data/industries"
@@ -46,6 +48,9 @@ export default function HomePage() {
     }
   })
 
+  // Lead with the newest Enterprise AI article, then the latest from other topics.
+  const homeArticles = [articles[0], ...articles.filter((a) => a.category !== articles[0].category).slice(0, 2)]
+
   return (
     <>
       {/* ───────────── 1. HERO ───────────── */}
@@ -67,8 +72,8 @@ export default function HomePage() {
             <Reveal delay={0.5}>
               <p className="mt-6 font-heading text-xl font-semibold text-brand sm:text-2xl">{site.tagline}</p>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">
-                G-enov8 Technologies helps enterprises, financial institutions, government institutions and SMEs modernize operations, optimize technology
-                investments and accelerate growth through technology consulting, digital transformation, AI, cloud, fintech and intelligent business solutions.
+                From Enterprise AI and intelligent automation to cloud, fintech and digital transformation, we help businesses modernize, innovate and grow with
+                practical, scalable technology solutions.
               </p>
             </Reveal>
             <Reveal delay={0.65} className="mt-9 flex flex-wrap items-center gap-3">
@@ -80,13 +85,21 @@ export default function HomePage() {
               <Button asChild variant="outline-light" size="xl">
                 <Link href={ctas.consultation.href}>{ctas.consultation.label}</Link>
               </Button>
-              <Link href="/about-us" className="ml-2 inline-flex items-center gap-1.5 text-sm font-semibold text-white/70 transition hover:text-white">
-                Discover G-enov8 <ArrowUpRight className="size-4" />
+              <Link href={ctas.exploreAi.href} className="ml-2 inline-flex items-center gap-1.5 text-sm font-semibold text-white/70 transition hover:text-white">
+                {ctas.exploreAi.label} <ArrowUpRight className="size-4" />
               </Link>
             </Reveal>
             <Reveal delay={0.8} className="mt-10 flex flex-wrap gap-2">
-              {["Enterprise AI", "Cloud & FinOps", "Digital Transformation", "Fintech & Payments", "IoT & Automation", "Web3 Readiness"].map((t) => (
-                <span key={t} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-white/60">
+              {["Enterprise AI", "Intelligent Automation", "Cloud & FinOps", "Digital Transformation"].map((t, i) => (
+                <span
+                  key={t}
+                  className={
+                    i === 0
+                      ? "inline-flex items-center gap-1.5 rounded-full border border-brand/40 bg-brand/15 px-3.5 py-1.5 text-sm font-semibold text-white"
+                      : "rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-sm font-medium text-white/70"
+                  }
+                >
+                  {i === 0 && <Sparkles className="size-3.5 text-brand" />}
                   {t}
                 </span>
               ))}
@@ -101,9 +114,9 @@ export default function HomePage() {
         <div className="relative border-t border-white/10 bg-navy-950/60 backdrop-blur">
           <Stagger className="container-page grid grid-cols-2 divide-white/10 lg:grid-cols-4 lg:divide-x">
             {[
+              { v: "5", l: "Enterprise AI capabilities" },
               { v: "7", l: "Advisory & delivery practices" },
               { v: "11", l: "Platforms & products" },
-              { v: "6", l: "Industries served" },
               { v: "PH + Global", l: "Philippine home market, international reach" },
             ].map((s) => (
               <StaggerItem key={s.l} className="px-2 py-7 lg:px-8">
@@ -115,7 +128,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Marquee items={["Technology Consulting", "Digital Transformation", "SaaS Platforms", "Enterprise Systems", "Artificial Intelligence", "FinOps & Cloud", "Fintech & Payments", "Web3 Readiness", "SME Acceleration"]} />
+      <Marquee items={["Enterprise AI", "Intelligent Automation", "Generative AI", "Data Intelligence", "Technology Consulting", "Digital Transformation", "SaaS Platforms", "FinOps & Cloud", "Fintech & Payments", "Web3 Readiness", "SME Acceleration"]} />
+
+      {/* ───────────── Enterprise AI (lead pillar) ───────────── */}
+      <EnterpriseAiSection />
 
       {/* ───────────── 2. COMPANY INTRODUCTION ───────────── */}
       <Section>
@@ -126,8 +142,8 @@ export default function HomePage() {
         />
         <Stagger className="grid gap-5 md:grid-cols-3">
           {[
-            { icon: <Compass />, title: "Consulting & Advisory", text: "Strategic advisory, governance and digital transformation.", href: "/services" },
-            { icon: <Code2 />, title: "Technology Solutions", text: "SaaS, software development, enterprise systems and integrations.", href: "/solutions" },
+            { icon: <Compass />, title: "Consulting & Advisory", text: "Enterprise AI strategy, digital transformation, governance and advisory.", href: "/services" },
+            { icon: <Code2 />, title: "Technology Solutions", text: "AI platforms, SaaS, software development, enterprise systems and integrations.", href: "/solutions" },
             { icon: <Sprout />, title: "Growth & Digital Inclusion", text: "SME acceleration, merchant enablement and inclusive digital ecosystems.", href: "/services/sme-acceleration" },
           ].map((p, i) => (
             <StaggerItem key={p.title}>
@@ -172,7 +188,7 @@ export default function HomePage() {
         <SectionHeading
           eyebrow="What we do"
           title="Technology consulting that moves business transformation forward."
-          description="Seven advisory and delivery practices — each connected to the platforms that help put recommendations into action."
+          description="Seven advisory and delivery practices, led by Enterprise AI, each connected to the platforms that help put recommendations into action."
           action={
             <Button asChild variant="outline-navy" size="lg">
               <Link href="/services">
@@ -214,7 +230,7 @@ export default function HomePage() {
           tone="dark"
           eyebrow="GEN Suite"
           title={<>Future-Ready Platforms for <span className="text-gradient-brand">Intelligent Business Growth.</span></>}
-          description="Five flagship SaaS platforms that turn strategy into everyday operations — from cloud cost intelligence to enterprise AI adoption."
+          description="Five flagship SaaS platforms that turn strategy into everyday operations, led by GEN AIQ for enterprise AI, alongside cloud cost intelligence, portfolio management, payments and SME growth."
           action={
             <div className="flex flex-wrap gap-3">
               <Button asChild variant="brand" size="lg">
@@ -290,9 +306,9 @@ export default function HomePage() {
         />
         <Stagger className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {[
+            ["enterprise-ai", "gen-aiq"],
             ["finops-cloud", "gen-pulse"],
             ["fintech-payments", "gen-flow"],
-            ["ai-data-automation", "gen-aiq"],
             ["pmo", "gen-nexus"],
             ["sme-acceleration", "gen-elevate"],
             ["digital-transformation", "gen-core"],
@@ -416,7 +432,7 @@ export default function HomePage() {
           }
         />
         <Stagger className="grid gap-6 md:grid-cols-3">
-          {articles.slice(0, 3).map((a) => (
+          {homeArticles.map((a) => (
             <StaggerItem key={a.slug}>
               <ArticleCard article={a} />
             </StaggerItem>

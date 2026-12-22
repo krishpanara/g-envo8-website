@@ -1,7 +1,7 @@
 export const differentiators = [
+  { title: "Turn AI into practical business value", text: "From AI strategy to intelligent automation and generative AI — adopted responsibly and measured by outcomes." },
   { title: "Reduce technology waste", text: "Optimize technology investments so every peso and dollar delivers measurable value." },
-  { title: "Modernize legacy systems", text: "Move from fragmented, aging systems to connected, scalable architecture." },
-  { title: "Build AI-ready and cloud-ready organizations", text: "Prepare data, people and governance to adopt AI and cloud with confidence." },
+  { title: "Modernize legacy systems", text: "Move from fragmented, aging systems to connected, cloud-ready and AI-ready architecture." },
   { title: "Explore Web3 responsibly", text: "Evaluate blockchain and digital asset opportunities with clear risk controls." },
   { title: "Accelerate digital payments & inclusion", text: "Grow payment ecosystems that bring more merchants and communities online." },
   { title: "Execute transformation successfully", text: "Governance, PMO discipline and implementation support that see programs through." },
@@ -17,11 +17,11 @@ export const approach = [
 export const businessStructure = [
   {
     title: "Advisory Practices",
-    items: ["Digital transformation", "FinOps & cloud", "AI, data & automation", "Web3 readiness", "Fintech and payments", "PMO-as-a-Service"],
+    items: ["Enterprise AI & intelligent automation", "Digital transformation", "FinOps & cloud", "Web3 readiness", "Fintech and payments", "PMO-as-a-Service"],
   },
   {
     title: "SaaS & Engineering",
-    items: ["GEN Suite", "ERP, CRM and portals", "E-commerce", "IoT and GIS", "Software engineering", "Product development"],
+    items: ["GEN AIQ & GEN Suite", "AI integration & development", "ERP, CRM and portals", "E-commerce, IoT and GIS", "Software engineering", "Product development"],
   },
   {
     title: "Growth, Impact & Delivery",

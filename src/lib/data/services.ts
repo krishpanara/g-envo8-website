@@ -31,6 +31,45 @@ export type Service = {
 
 export const services: Service[] = [
   {
+    slug: "enterprise-ai",
+    image: { src: "/images/services/ai-data-automation.webp", alt: "Illustration of automation gears connected to an AI neural network" },
+    title: "Enterprise AI, Data & Intelligent Automation",
+    shortTitle: "Enterprise AI & Automation",
+    icon: BrainCircuit,
+    summary: "Turn artificial intelligence into practical, governed business value.",
+    heroHeadline: "Make your business smarter with Enterprise AI.",
+    description:
+      "G-enov8 combines strategic technology consulting, enterprise AI and intelligent automation with advanced software engineering to help businesses transform operations, unlock insights and scale smarter.",
+    challenges: [
+      "Unclear where AI will create real business value",
+      "Data that is fragmented, inconsistent or inaccessible",
+      "Repetitive manual work consuming skilled staff time",
+      "Organizational knowledge locked in documents and inboxes",
+      "Pilots that never scale into production",
+      "Concerns about AI risk, privacy and governance",
+    ],
+    capabilities: [
+      { title: "Enterprise AI strategy & advisory", description: "AI readiness assessments, AI roadmaps, use-case identification, adoption strategy and governance." },
+      { title: "AI-powered business automation", description: "Intelligent workflows, document processing, customer service automation and operational efficiency." },
+      { title: "Generative AI & enterprise knowledge", description: "AI assistants, enterprise knowledge management, retrieval-augmented generation (RAG) and internal productivity tools." },
+      { title: "AI & data intelligence", description: "Predictive analytics, decision intelligence, business insights and intelligent reporting." },
+      { title: "AI integration & development", description: "Custom AI solutions, API integration, enterprise application integration and AI-enabled digital platforms." },
+      { title: "Responsible AI governance", description: "Policies, human review, privacy and security controls, and monitoring for compliant, trustworthy AI." },
+    ],
+    targetClients: ["Enterprises", "Financial institutions", "Government agencies", "Healthcare providers", "Growing SMEs"],
+    outcomes: [
+      "A prioritized AI use-case portfolio with clear business cases",
+      "Automated workflows that free capacity for higher-value work",
+      "Secure AI assistants grounded in your own knowledge",
+      "Trusted data foundations and decision-ready insight",
+      "Responsible AI governance aligned with regulation",
+    ],
+    industries: ["banking-financial-services", "government-public-sector", "retail-ecommerce", "telecommunications", "manufacturing", "healthcare"],
+    products: ["gen-aiq", "gen-engage", "gen-core"],
+    offer: { label: "Book an AI Consultation", href: "/get-started/ai-readiness-consultation" },
+    keywords: ["Enterprise AI Solutions", "Generative AI Consulting", "Intelligent Automation", "AI Readiness Assessment"],
+  },
+  {
     slug: "digital-transformation",
     image: { src: "/images/services/digital-transformation.webp", alt: "Illustration of legacy system blocks transforming into modern connected modules" },
     title: "Enterprise Digital Transformation Advisory",
@@ -103,43 +142,6 @@ export const services: Service[] = [
     products: ["gen-pulse", "gen-nexus"],
     offer: { label: "Request a Cloud Cost Assessment", href: "/get-started/cloud-cost-assessment" },
     keywords: ["FinOps Consulting", "Cloud Cost Optimization", "Multi-cloud Management"],
-  },
-  {
-    slug: "ai-data-automation",
-    image: { src: "/images/services/ai-data-automation.webp", alt: "Illustration of automation gears connected to an AI neural network" },
-    title: "AI, Data & Automation Consulting",
-    shortTitle: "AI, Data & Automation",
-    icon: BrainCircuit,
-    summary: "Prepare, adopt and scale AI confidently.",
-    heroHeadline: "Turn data and AI into measurable operational improvement.",
-    description:
-      "From readiness to responsible scale, we help organizations identify high-value AI and automation use cases, prepare their data foundations and deploy intelligent workflows with the right governance.",
-    challenges: [
-      "Unclear where AI will create real business value",
-      "Data that is fragmented, inconsistent or inaccessible",
-      "Repetitive manual work consuming skilled staff time",
-      "Pilots that never scale into production",
-      "Concerns about AI risk, privacy and governance",
-    ],
-    capabilities: [
-      { title: "AI readiness assessment", description: "Evaluate data, skills, infrastructure and governance readiness for AI." },
-      { title: "AI adoption strategy", description: "Prioritize use cases by value and feasibility, and plan adoption." },
-      { title: "Business process automation", description: "Automate high-volume, rules-based work across departments." },
-      { title: "Intelligent workflows", description: "Combine AI, automation and human review into resilient processes." },
-      { title: "Predictive analytics & dashboards", description: "Turn operational data into forecasts and decision-ready insight." },
-      { title: "AI governance", description: "Policies, controls and oversight for responsible, compliant AI." },
-    ],
-    targetClients: ["Enterprises", "Financial institutions", "Healthcare providers", "Government agencies"],
-    outcomes: [
-      "A prioritized AI use-case portfolio with clear business cases",
-      "Automated workflows that free capacity for higher-value work",
-      "Trusted data foundations and decision dashboards",
-      "Responsible AI governance aligned with regulation",
-    ],
-    industries: ["healthcare", "banking-financial-services", "manufacturing", "government-public-sector"],
-    products: ["gen-aiq", "gen-engage", "gen-core"],
-    offer: { label: "Book an AI Readiness Consultation", href: "/get-started/ai-readiness-consultation" },
-    keywords: ["Enterprise AI Solutions", "AI Readiness Assessment", "Business Automation"],
   },
   {
     slug: "web3-advisory",
@@ -298,6 +300,14 @@ export const engagementProcess = [
 ]
 
 export const flagshipPackages = [
+  {
+    slug: "enterprise-ai-accelerator",
+    title: "Enterprise AI Readiness & Adoption Accelerator",
+    overview: "Move from AI interest to a governed, prioritized adoption plan, with your first high-value use case scoped for a pilot.",
+    scope: ["AI readiness assessment", "Use-case discovery and prioritization", "Data, security and governance review"],
+    deliverables: ["AI readiness report", "Enterprise AI roadmap & business case", "Pilot design for a priority use case"],
+    service: "enterprise-ai",
+  },
   {
     slug: "transformation-accelerator",
     title: "Enterprise Digital Transformation Accelerator",

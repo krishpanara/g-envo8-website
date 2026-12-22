@@ -205,7 +205,7 @@ export function Header({ menus, icons }: { menus: MegaMenus; icons: Record<strin
                 <>
                   <MenuIntro
                     title="Consulting & Advisory"
-                    text="Seven practices that take you from strategy to measurable outcomes."
+                    text="Seven practices, led by Enterprise AI & intelligent automation, from strategy to measurable outcomes."
                     href="/services"
                     cta="All services"
                   />
@@ -216,7 +216,7 @@ export function Header({ menus, icons }: { menus: MegaMenus; icons: Record<strin
                 <>
                   <MenuIntro
                     title="Solutions & Products"
-                    text="GEN Suite platforms, business systems and digital products."
+                    text="GEN AIQ enterprise AI, GEN Suite platforms, business systems and digital products."
                     href="/solutions"
                     cta="Explore all solutions"
                   />

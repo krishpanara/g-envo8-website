@@ -9,8 +9,10 @@ export const site = {
   domain: "www.genov8tech.io",
   positioning: "Enterprise Innovation. Made Accessible.",
   tagline: "Enterprise-Grade Solutions. Without the Enterprise Price Tag.",
+  /** Supporting brand message (AI-forward positioning). */
+  brandMessage: "Enterprise AI. Intelligent Technology. Accessible Innovation.",
   description:
-    "G-enov8 Technologies is an integrated technology consulting and solutions company helping enterprises, financial institutions, government and SMEs modernize operations through digital transformation, AI, cloud & FinOps, fintech and SaaS platforms.",
+    "G-enov8 Technologies is an Enterprise AI and digital transformation partner. We help enterprises, financial institutions, government and SMEs adopt AI and intelligent automation, and modernize through cloud & FinOps, fintech and SaaS platforms.",
   email: "connect@genov8tech.io",
   executiveEmail: "reyna.genove@genov8tech.io",
   address: {
@@ -44,6 +46,8 @@ export const mainNav: NavItem[] = [
 
 export const ctas = {
   consultation: { label: "Book a Consultation", href: "/contact?type=consulting" },
+  aiConsultation: { label: "Book an AI Consultation", href: "/get-started/ai-readiness-consultation" },
+  exploreAi: { label: "Explore Enterprise AI", href: "/services/enterprise-ai" },
   proposal: { label: "Request a Proposal", href: "/contact?type=proposal" },
   demo: { label: "Request a Product Demo", href: "/get-started/product-demo" },
   assessment: { label: "Request an Assessment", href: "/get-started/digital-maturity-assessment" },

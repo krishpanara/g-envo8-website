@@ -1,8 +1,9 @@
 /**
  * IMPORTANT: Per the project brief, no client names, testimonials or metrics
  * are published until verified and approved. Entries below are clearly
- * labeled SOLUTION DEMONSTRATIONS that show how G-enov8 approaches each
- * type of engagement. Replace or extend with approved case studies.
+ * labeled SOLUTION DEMONSTRATIONS (illustrative, not client deployments) that
+ * show how G-enov8 approaches each type of engagement. Add verified client
+ * deployments with label "Case study" only once the client has approved them.
  */
 export type WorkItem = {
   slug: string
@@ -21,6 +22,7 @@ export type WorkItem = {
 }
 
 export const workCategories = [
+  "Enterprise AI & automation",
   "Enterprise transformation",
   "Technology implementation",
   "Software development",
@@ -30,6 +32,78 @@ export const workCategories = [
 ] as const
 
 export const workItems: WorkItem[] = [
+  // ───────────── Enterprise AI demonstrations (illustrative, not client deployments) ─────────────
+  {
+    slug: "ai-customer-service",
+    image: { src: "/images/work/ai-customer-service.webp", alt: "Illustration of a service agent with a headset beside an AI chat assistant" },
+    title: "AI-powered customer service for a multi-channel service desk",
+    category: "Enterprise AI & automation",
+    industry: "Telecommunications",
+    label: "Solution demonstration",
+    challenge: "A service organization handles high volumes of repetitive inquiries across chat, email and phone. Response times vary and agents spend much of their day on routine questions.",
+    solution: "An AI customer service assistant built on GEN AIQ that answers routine questions from approved knowledge, triages and drafts responses for complex cases, and hands off to agents with full context.",
+    implementation: ["Inquiry analysis and use-case prioritization", "Knowledge base preparation and retrieval setup", "Integration with chat, email and ticketing", "Human hand-off rules, monitoring and governance"],
+    results: ["Expected: faster responses to routine inquiries", "Expected: more agent time for complex cases", "Expected: consistent, policy-aligned answers"],
+    products: ["gen-aiq", "gen-engage"],
+    services: ["enterprise-ai"],
+  },
+  {
+    slug: "intelligent-document-processing",
+    image: { src: "/images/work/intelligent-document-processing.webp", alt: "Illustration of documents being scanned by AI and turned into validated data fields" },
+    title: "Intelligent document processing for loan and account applications",
+    category: "Enterprise AI & automation",
+    industry: "Banking & Financial Services",
+    label: "Solution demonstration",
+    challenge: "Application documents arrive as scans, photos and PDFs. Staff re-key data manually, which slows approvals and introduces errors.",
+    solution: "GEN AIQ document processing that classifies documents, extracts key fields and validates them against business rules, with staff reviewing low-confidence results.",
+    implementation: ["Document inventory and process mapping", "Extraction and validation configuration", "Exception-review workflow for staff", "Integration with core and loan origination systems"],
+    results: ["Expected: shorter application processing time", "Expected: fewer manual data-entry errors", "Expected: an audit trail for every document"],
+    products: ["gen-aiq"],
+    services: ["enterprise-ai"],
+  },
+  {
+    slug: "ai-business-reporting",
+    image: { src: "/images/work/ai-business-reporting.webp", alt: "Illustration of a business dashboard beside an AI assistant summarizing results" },
+    title: "AI-assisted business reporting for a multi-branch enterprise",
+    category: "Enterprise AI & automation",
+    industry: "Retail & E-commerce",
+    label: "Solution demonstration",
+    challenge: "Managers wait for month-end reports assembled manually from ERP exports and spreadsheets, and struggle to see why the numbers changed.",
+    solution: "AI-assisted reporting that combines GEN Core data with GEN AIQ to produce dashboards, plain-language summaries and explanations of key variances.",
+    implementation: ["Reporting needs and KPI definition", "Data model and pipeline from GEN Core", "Narrative summaries with human review", "Role-based dashboards and scheduled reports"],
+    results: ["Expected: faster management reporting", "Expected: clearer insight into performance drivers", "Expected: less manual spreadsheet work"],
+    products: ["gen-aiq", "gen-core"],
+    services: ["enterprise-ai"],
+  },
+  {
+    slug: "predictive-operations",
+    image: { src: "/images/work/predictive-operations.webp", alt: "Illustration of a connected factory feeding an AI forecast chart" },
+    title: "Predictive operational analytics for a manufacturer",
+    category: "Enterprise AI & automation",
+    industry: "Manufacturing",
+    label: "Solution demonstration",
+    challenge: "Operations teams react to equipment issues and demand changes after they happen, leading to downtime, overtime and excess stock.",
+    solution: "Predictive models that use GEN Connect telemetry and GEN Core production data to forecast maintenance needs and demand, surfaced as prioritized alerts and plans.",
+    implementation: ["Data readiness assessment", "Forecasting and anomaly-detection models", "Alerts integrated with maintenance workflows", "Model monitoring and retraining plan"],
+    results: ["Expected: earlier warning of equipment issues", "Expected: better production and inventory planning", "Expected: data-driven maintenance scheduling"],
+    products: ["gen-connect", "gen-aiq", "gen-core"],
+    services: ["enterprise-ai"],
+  },
+  {
+    slug: "enterprise-knowledge-assistant",
+    image: { src: "/images/work/enterprise-knowledge-assistant.webp", alt: "Illustration of documents connected through an AI network to a knowledge assistant" },
+    title: "Enterprise knowledge assistant for a public-sector agency",
+    category: "Enterprise AI & automation",
+    industry: "Government & Public Sector",
+    label: "Solution demonstration",
+    challenge: "Staff spend significant time searching policies, memoranda and procedures spread across shared drives and email, and answers vary between offices.",
+    solution: "A secure GEN AIQ knowledge assistant using retrieval-augmented generation over approved documents, giving staff cited answers with role-based access.",
+    implementation: ["Document curation and access-rights mapping", "Retrieval setup with source citations", "Pilot with selected offices and feedback loop", "Usage governance, monitoring and training"],
+    results: ["Expected: faster access to approved information", "Expected: more consistent answers across offices", "Expected: usage insight for continuous improvement"],
+    products: ["gen-aiq", "gen-access"],
+    services: ["enterprise-ai"],
+  },
+  // ───────────── Transformation, platforms & payments demonstrations ─────────────
   {
     slug: "bank-merchant-enablement",
     image: { src: "/images/work/bank-merchant-enablement.webp", alt: "Illustration of a bank connected to a QR payment phone and a community store" },
@@ -98,7 +172,7 @@ export const workItems: WorkItem[] = [
     implementation: ["Asset and sensor assessment", "Device integration and telemetry pipeline", "Alert rules and maintenance workflow", "Dashboards linked to GEN Core"],
     results: ["Expected: real-time equipment visibility", "Expected: earlier detection of anomalies", "Expected: data-driven maintenance planning"],
     products: ["gen-connect", "gen-core"],
-    services: ["ai-data-automation"],
+    services: ["enterprise-ai"],
   },
   {
     slug: "sme-cooperative-program",

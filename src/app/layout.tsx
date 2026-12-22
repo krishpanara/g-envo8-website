@@ -13,14 +13,18 @@ const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], displa
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "G-enov8 Technologies | Technology Consulting, Digital Transformation & SaaS — Philippines",
+    default: "G-enov8 Technologies | Enterprise AI & Digital Transformation Partner — Philippines",
     template: "%s | G-enov8 Technologies",
   },
   description: site.description,
   keywords: [
+    "Enterprise AI Solutions",
+    "Enterprise AI Philippines",
+    "Generative AI Consulting",
+    "Intelligent Automation",
+    "AI Readiness Assessment",
     "IT Consulting Philippines",
     "Digital Transformation Consulting",
-    "Enterprise AI Solutions",
     "Cloud Cost Optimization",
     "FinOps",
     "Software Development Philippines",

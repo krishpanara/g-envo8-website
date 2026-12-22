@@ -10,11 +10,12 @@ import { engagementProcess, flagshipPackages, services } from "@/lib/data/servic
 import { ctas } from "@/lib/site"
 import { EnterpriseQuality } from "@/components/sections/trust"
 import { Illustration } from "@/components/sections/illustration"
+import { TechnologyPillars } from "@/components/sections/enterprise-ai"
 
 export const metadata: Metadata = {
   title: "Services — Technology Consulting & Digital Transformation",
   description:
-    "End-to-end technology consulting from G-enov8: digital transformation, FinOps & cloud optimization, AI & automation, Web3 readiness, fintech & payments, PMO-as-a-Service and SME acceleration.",
+    "Technology consulting led by Enterprise AI: AI strategy, intelligent automation, generative AI and data intelligence, plus digital transformation, FinOps & cloud, Web3 readiness, fintech & payments, PMO-as-a-Service and SME acceleration.",
   alternates: { canonical: "/services" },
 }
 
@@ -25,14 +26,23 @@ export default function ServicesPage() {
         crumbs={[{ label: "Services" }]}
         eyebrow="Consulting & Advisory"
         title={<>Technology Consulting That Moves <span className="text-gradient-brand">Business Transformation Forward.</span></>}
-        description="End-to-end technology consulting and transformation services — from assessment and strategy to implementation, governance and optimization."
+        description="End-to-end technology consulting and transformation services, led by Enterprise AI and intelligent automation: from assessment and strategy to implementation, governance and optimization."
         actions={
           <>
             <Button asChild variant="brand" size="xl"><Link href={ctas.consultation.href}>{ctas.consultation.label} <ArrowRight /></Link></Button>
-            <Button asChild variant="outline-light" size="xl"><Link href="#packages">View flagship programs</Link></Button>
+            <Button asChild variant="outline-light" size="xl"><Link href={ctas.exploreAi.href}>{ctas.exploreAi.label}</Link></Button>
           </>
         }
       />
+
+      <Section tone="mist">
+        <SectionHeading
+          eyebrow="Our technology portfolio"
+          title="Four technology pillars. Enterprise AI leads."
+          description="AI is our leading differentiator. Cloud, digital platforms and emerging technologies remain core capabilities that make AI work across your business."
+        />
+        <TechnologyPillars />
+      </Section>
 
       <Section>
         <SectionHeading eyebrow="Seven practices" title="Advisory and delivery practices built around business outcomes." />
@@ -52,8 +62,8 @@ export default function ServicesPage() {
                     className="aspect-[16/9] shrink-0"
                     imageClassName="transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                   >
-                    <span className="absolute top-4 left-4 rounded-full border border-white/15 bg-navy-950/60 px-3 py-1 text-[11px] font-semibold tracking-wide text-white uppercase backdrop-blur-md">
-                      Practice 0{i + 1}
+                    <span className={`absolute top-4 left-4 rounded-full border px-3 py-1 text-[11px] font-semibold tracking-wide text-white uppercase backdrop-blur-md ${i === 0 ? "border-brand bg-brand" : "border-white/15 bg-navy-950/60"}`}>
+                      {i === 0 ? "Lead practice" : `Practice 0${i + 1}`}
                     </span>
                     <span className="absolute bottom-4 left-4 flex size-11 items-center justify-center rounded-xl bg-brand text-white shadow-lg shadow-brand/30 [&_svg]:size-5">
                       <Icon />
@@ -85,8 +95,8 @@ export default function ServicesPage() {
           description="Structured engagements with defined scope and deliverables. Engagement duration is confirmed during scoping."
         />
         <Stagger className="grid gap-5 lg:grid-cols-2">
-          {flagshipPackages.map((p, i) => (
-            <StaggerItem key={p.slug} className={i === 4 ? "lg:col-span-2" : undefined}>
+          {flagshipPackages.map((p) => (
+            <StaggerItem key={p.slug}>
               <div className="flex h-full flex-col rounded-3xl border border-navy/10 bg-white p-7 sm:p-9">
                 <div className="flex items-start gap-4">
                   <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-navy text-brand"><Package className="size-6" /></span>

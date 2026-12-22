@@ -11,6 +11,8 @@ export type Campaign = {
   steps: { title: string; description: string }[]
   formVariant: FormVariant
   interest: string
+  /** Preselected inquiry type (defaults to "Consulting services"). */
+  inquiryType?: string
   related: { service?: string; product?: string }
 }
 
@@ -49,19 +51,20 @@ export const campaigns: Campaign[] = [
   },
   {
     slug: "ai-readiness-consultation",
-    eyebrow: "AI & Automation",
-    title: "Book an AI Readiness Consultation",
-    description: "Identify the AI and automation opportunities worth pursuing — and what your organization needs to adopt them responsibly.",
-    offer: "AI Readiness Consultation",
-    benefits: ["AI readiness snapshot", "High-value use-case identification", "Data and governance considerations", "Recommended next steps"],
+    eyebrow: "Enterprise AI",
+    title: "Book an AI Consultation",
+    description: "Identify the AI, generative AI and automation opportunities worth pursuing, and what your organization needs to adopt them responsibly.",
+    offer: "Enterprise AI Consultation",
+    benefits: ["AI readiness snapshot", "High-value use-case identification across automation, generative AI and data", "Data, security and governance considerations", "Recommended next steps and pilot options"],
     steps: [
       { title: "Consultation", description: "Discuss goals, processes and current capabilities." },
       { title: "Readiness review", description: "Assess data, skills and governance." },
       { title: "Roadmap", description: "Prioritized use cases and adoption plan." },
     ],
     formVariant: "consultation",
-    interest: "AI, Data & Automation Consulting",
-    related: { service: "ai-data-automation", product: "gen-aiq" },
+    interest: "Enterprise AI, Data & Intelligent Automation",
+    inquiryType: "Enterprise AI consultation",
+    related: { service: "enterprise-ai", product: "gen-aiq" },
   },
   {
     slug: "payment-ecosystem-consultation",

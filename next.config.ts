@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
   // Earlier drafts of the sitemap used these URLs; keep them working.
   async redirects() {
     return [
-      { source: "/services/ai-automation", destination: "/services/ai-data-automation", permanent: true },
+      { source: "/services/ai-automation", destination: "/services/enterprise-ai", permanent: true },
+      { source: "/services/ai-data-automation", destination: "/services/enterprise-ai", permanent: true },
       { source: "/solutions/gen-suite", destination: "/solutions#gen-suite", permanent: true },
       { source: "/about", destination: "/about-us", permanent: true },
     ]

@@ -4,6 +4,7 @@ export type FormVariant = "contact" | "consultation" | "demo" | "partner" | "new
 
 export const inquiryTypes = [
   "General business inquiry",
+  "Enterprise AI consultation",
   "Consulting services",
   "SaaS product inquiry",
   "Software development",
@@ -38,9 +39,10 @@ export const industryBySlug: Record<string, string> = {
 }
 
 export const interestOptions = [
+  "Enterprise AI, Data & Intelligent Automation",
+  "GEN AIQ — Enterprise AI Platform",
   "Enterprise Digital Transformation Advisory",
   "FinOps & Cloud Optimization",
-  "AI, Data & Automation Consulting",
   "Web3 Readiness & Digital Asset Advisory",
   "Fintech & Digital Payments Transformation",
   "PMO-as-a-Service",
@@ -49,7 +51,6 @@ export const interestOptions = [
   "GEN Nexus — Transformation Portfolio Management",
   "GEN Flow — Merchant Enablement & Payments",
   "GEN Elevate — SME Growth & Digitization",
-  "GEN AIQ — Enterprise AI Adoption",
   "GEN Core — ERP",
   "GEN Engage — CRM",
   "GEN Access — Portals",
@@ -61,29 +62,30 @@ export const interestOptions = [
 ] as const
 
 /** Maps ?interest=<slug> URL params to an interest option. */
-export const interestBySlug: Record<string, string> = {
-  "digital-transformation": interestOptions[0],
-  "finops-cloud": interestOptions[1],
-  "ai-data-automation": interestOptions[2],
-  "web3-advisory": interestOptions[3],
-  "fintech-payments": interestOptions[4],
-  pmo: interestOptions[5],
-  "sme-acceleration": interestOptions[6],
-  "gen-pulse": interestOptions[7],
-  "gen-nexus": interestOptions[8],
-  "gen-flow": interestOptions[9],
-  "gen-elevate": interestOptions[10],
-  "gen-aiq": interestOptions[11],
-  "gen-core": interestOptions[12],
-  "gen-engage": interestOptions[13],
-  "gen-access": interestOptions[14],
-  "gen-commerce": interestOptions[15],
-  "gen-connect": interestOptions[16],
-  "gen-terrain": interestOptions[17],
+export const interestBySlug: Record<string, (typeof interestOptions)[number]> = {
+  "enterprise-ai": "Enterprise AI, Data & Intelligent Automation",
+  "gen-aiq": "GEN AIQ — Enterprise AI Platform",
+  "digital-transformation": "Enterprise Digital Transformation Advisory",
+  "finops-cloud": "FinOps & Cloud Optimization",
+  "web3-advisory": "Web3 Readiness & Digital Asset Advisory",
+  "fintech-payments": "Fintech & Digital Payments Transformation",
+  pmo: "PMO-as-a-Service",
+  "sme-acceleration": "SME Digital Acceleration Programs",
+  "gen-pulse": "GEN Pulse — Cloud Cost Intelligence",
+  "gen-nexus": "GEN Nexus — Transformation Portfolio Management",
+  "gen-flow": "GEN Flow — Merchant Enablement & Payments",
+  "gen-elevate": "GEN Elevate — SME Growth & Digitization",
+  "gen-core": "GEN Core — ERP",
+  "gen-engage": "GEN Engage — CRM",
+  "gen-access": "GEN Access — Portals",
+  "gen-commerce": "GEN Commerce — E-commerce",
+  "gen-connect": "GEN Connect — IoT",
+  "gen-terrain": "GEN Terrain — GIS",
 }
 
 /** Maps ?type=<key> URL params to an inquiry type. */
 export const inquiryTypeByKey: Record<string, string> = {
+  ai: "Enterprise AI consultation",
   consulting: "Consulting services",
   proposal: "Request a proposal",
   partner: "Strategic partnership",
@@ -103,11 +105,13 @@ export const budgetOptions = [
 export const contactMethods = ["Email", "Phone", "Video meeting"] as const
 
 export const partnershipModels = [
+  "AI technology / solution partner",
   "Technology / integration partner",
   "Reseller / channel partner",
   "Referral partner",
   "Strategic alliance",
   "Business development partner",
+  "Joint commercialization",
   "Other",
 ] as const
 

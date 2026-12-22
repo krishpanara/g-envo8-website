@@ -1,15 +1,16 @@
 import type { Metadata } from "next"
-import { Clock, Globe, Mail, MapPin } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, Clock, Globe, Mail, MapPin, Sparkles } from "lucide-react"
 import { Reveal } from "@/components/motion/reveal"
 import { PageHero, Section } from "@/components/sections/primitives"
 import { ContactTabs } from "@/components/forms/contact-tabs"
 import { FacebookIcon, LinkedInIcon } from "@/components/brand"
-import { site } from "@/lib/site"
+import { ctas, site } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Contact Us — Book a Consultation or Request a Proposal",
   description:
-    "Contact G-enov8 Technologies in Taguig City, Philippines. Book a consultation, request a proposal or product demo, or explore a technology partnership. International inquiries welcome.",
+    "Contact G-enov8 Technologies in Taguig City, Philippines. Book an Enterprise AI or technology consultation, request a proposal or product demo, or explore a technology partnership. International inquiries welcome.",
   alternates: { canonical: "/contact" },
 }
 
@@ -26,7 +27,7 @@ export default function ContactPage() {
         crumbs={[{ label: "Contact Us" }]}
         eyebrow="Contact Us"
         title={<>Let’s Start Your <span className="text-gradient-brand">Digital Transformation Journey.</span></>}
-        description="Tell us about your goals. Whether you are in the Philippines or abroad, our team will connect you with the right specialists."
+        description="Tell us about your goals, from Enterprise AI and intelligent automation to cloud, fintech and digital transformation. Whether you are in the Philippines or abroad, our team will connect you with the right specialists."
       />
 
       <Section className="pt-0 sm:pt-0">
@@ -58,6 +59,22 @@ export default function ContactPage() {
                 </a>
               </div>
             </div>
+            <Link
+              href={ctas.aiConsultation.href}
+              className="group relative block overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-brand-700 p-7 text-white shadow-[0_30px_60px_-30px_rgba(244,119,33,0.8)] transition hover:-translate-y-0.5"
+            >
+              <div className="bg-grid pointer-events-none absolute inset-0 opacity-40" />
+              <div className="relative">
+                <span className="flex size-11 items-center justify-center rounded-xl bg-white/20"><Sparkles className="size-5" /></span>
+                <p className="mt-5 font-heading text-xl font-bold">Exploring Enterprise AI?</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-white/85">
+                  Book an AI consultation for AI strategy, intelligent automation, generative AI, data intelligence or GEN AIQ.
+                </p>
+                <span className="mt-5 inline-flex items-center gap-1.5 font-semibold transition-all group-hover:gap-2.5">
+                  {ctas.aiConsultation.label} <ArrowRight className="size-4" />
+                </span>
+              </div>
+            </Link>
             <div className="overflow-hidden rounded-3xl border border-navy/10">
               <iframe
                 title="G-enov8 office location — Arca South, Taguig City"

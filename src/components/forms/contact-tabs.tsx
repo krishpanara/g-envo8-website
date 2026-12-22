@@ -16,7 +16,7 @@ const tabs = [
 function tabFromQuery(search: string) {
   const type = new URLSearchParams(search).get("type")
   if (type === "partner" || type === "reseller") return "partner"
-  if (type === "consulting") return "consultation"
+  if (type === "consulting" || type === "ai") return "consultation"
   if (type === "demo" || type === "saas") return "demo"
   return "inquiry"
 }

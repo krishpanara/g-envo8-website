@@ -59,7 +59,7 @@ export default async function CampaignPage({ params }: PageProps<"/get-started/[
           <Reveal delay={0.15} className="rounded-3xl bg-white p-6 text-navy shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)] sm:p-9">
             <p className="font-heading text-xl font-bold">{c.offer}</p>
             <p className="mt-1 mb-6 text-sm text-slate-500">Complete the form and our team will contact you within two business days.</p>
-            <InquiryForm variant={c.formVariant === "newsletter" ? "consultation" : c.formVariant} defaultInterest={c.interest || undefined} defaultInquiryType={c.formVariant === "partner" ? "Strategic partnership" : "Consulting services"} submitLabel={c.title} />
+            <InquiryForm variant={c.formVariant === "newsletter" ? "consultation" : c.formVariant} defaultInterest={c.interest || undefined} defaultInquiryType={c.formVariant === "partner" ? "Strategic partnership" : (c.inquiryType ?? "Consulting services")} submitLabel={c.title} />
           </Reveal>
         </div>
       </section>

@@ -78,7 +78,17 @@ export default async function ProductPage({ params }: PageProps<"/solutions/[slu
           </>
         }
         aside={<ProductMockup name={product.name} mockup={product.mockup} />}
-      />
+      >
+        {product.status && (
+          <div className="mt-8 flex max-w-2xl gap-3 rounded-2xl border border-brand/30 bg-brand/10 p-4">
+            <span className="mt-1.5 size-2 shrink-0 animate-pulse-soft rounded-full bg-brand" />
+            <div>
+              <p className="text-sm font-bold text-white">Development status: {product.status.label}</p>
+              <p className="mt-1 text-sm leading-relaxed text-white/65">{product.status.detail}</p>
+            </div>
+          </div>
+        )}
+      </PageHero>
 
       {/* Challenges + users */}
       <Section>
@@ -117,7 +127,11 @@ export default async function ProductPage({ params }: PageProps<"/solutions/[slu
 
       {/* Features */}
       <Section tone="mist">
-        <SectionHeading eyebrow="Key capabilities" title="Core features." />
+        <SectionHeading
+          eyebrow="Key capabilities"
+          title={product.status ? "Intended capabilities." : "Core features."}
+          description={product.status ? "Capabilities are delivered in phases; availability for your organization is confirmed during scoping." : undefined}
+        />
         <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {product.features.map((f) => (
             <StaggerItem key={f.title}>
@@ -174,7 +188,15 @@ export default async function ProductPage({ params }: PageProps<"/solutions/[slu
             <p className="eyebrow">Request a demo</p>
             <h2 className="mt-4 text-3xl font-extrabold text-white sm:text-4xl">See {product.name} with your use case.</h2>
             <p className="mt-4 text-lg text-white/65">A guided walkthrough with our solutions team, tailored to your organization and priorities.</p>
-            <CheckList tone="dark" className="mt-8" items={["Tailored live product walkthrough", "Integration and deployment overview", "Pilot, subscription and implementation options"]} />
+            <CheckList
+              tone="dark"
+              className="mt-8"
+              items={
+                product.status
+                  ? ["Guided demonstration tailored to your use cases", "Current capabilities and development roadmap", "Pilot, integration and deployment options"]
+                  : ["Tailored live product walkthrough", "Integration and deployment overview", "Pilot, subscription and implementation options"]
+              }
+            />
           </Reveal>
           <Reveal delay={0.1} className="rounded-3xl bg-white p-6 sm:p-10">
             <InquiryForm variant="demo" defaultInterest={interest} />

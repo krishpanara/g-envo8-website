@@ -4,7 +4,7 @@ import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
-import { ArrowRight, FlaskConical } from "lucide-react"
+import { ArrowRight, BadgeCheck, FlaskConical } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { WorkItem } from "@/lib/data/work"
 
@@ -52,9 +52,15 @@ export function WorkGrid({ items, categories, productNames }: { items: WorkItem[
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/55 to-navy-950/20" />
                 <div className="relative flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">
-                    <FlaskConical className="size-3.5" /> {w.label}
-                  </span>
+                  {w.label === "Case study" ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white">
+                      <BadgeCheck className="size-3.5" /> Verified client project
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">
+                      <FlaskConical className="size-3.5" /> Illustrative demonstration
+                    </span>
+                  )}
                   <span className="rounded-full border border-white/20 bg-navy-950/50 px-3 py-1 text-xs text-white/85 backdrop-blur">{w.industry}</span>
                   <span className="rounded-full border border-white/20 bg-navy-950/50 px-3 py-1 text-xs text-white/85 backdrop-blur">{w.category}</span>
                 </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight, Code2 } from "lucide-react"
+import { ArrowRight, ArrowUpRight, Code2, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
 import { CtaBanner, PageHero, Section, SectionHeading } from "@/components/sections/primitives"
@@ -9,35 +9,39 @@ import { productFamilies, productsByFamily, getProduct, type ProductFamily } fro
 import { ctas } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { EnterpriseQuality } from "@/components/sections/trust"
+import { GenAiqSpotlight } from "@/components/sections/enterprise-ai"
 
 export const metadata: Metadata = {
   title: "Solutions & Products — GEN Suite SaaS, ERP, CRM, E-commerce, IoT & GIS",
   description:
-    "Intelligent technology solutions from G-enov8: GEN Suite SaaS platforms (cloud cost intelligence, portfolio management, payments, SME growth, enterprise AI), ERP, CRM, portals, e-commerce, IoT and GIS.",
+    "Intelligent technology solutions from G-enov8: GEN AIQ enterprise AI platform and the GEN Suite (cloud cost intelligence, portfolio management, payments, SME growth), ERP, CRM, portals, e-commerce, IoT and GIS.",
   alternates: { canonical: "/solutions" },
 }
 
 export default function SolutionsPage() {
-  const pulse = getProduct("gen-pulse")!
+  const aiq = getProduct("gen-aiq")!
   return (
     <>
       <PageHero
         crumbs={[{ label: "Solutions & Products" }]}
         eyebrow="Solutions & Products"
         title={<>Intelligent Technology Solutions for <span className="text-gradient-brand">Modern Businesses.</span></>}
-        description="From enterprise platforms to intelligent digital ecosystems, G-enov8 develops and delivers technology solutions that help organizations operate smarter, connect better and scale sustainably."
+        description="From enterprise AI to intelligent digital ecosystems, G-enov8 develops and delivers technology solutions that help organizations operate smarter, connect better and scale sustainably, led by GEN AIQ, our flagship enterprise AI platform."
         actions={
           <>
             <Button asChild variant="brand" size="xl"><Link href={ctas.demo.href}>{ctas.demo.label} <ArrowRight /></Link></Button>
-            <Button asChild variant="outline-light" size="xl"><Link href="#gen-suite">Explore GEN Suite</Link></Button>
+            <Button asChild variant="outline-light" size="xl"><Link href="#gen-aiq">Discover GEN AIQ</Link></Button>
           </>
         }
-        aside={<ProductMockup name={pulse.name} mockup={pulse.mockup} />}
+        aside={<ProductMockup name={aiq.name} mockup={aiq.mockup} />}
       />
 
       {/* Family nav */}
       <div className="sticky top-16 z-30 border-b border-navy/10 bg-white/90 backdrop-blur-xl">
         <div className="container-page flex gap-1 overflow-x-auto py-3">
+          <a href="#gen-aiq" className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-brand-50 px-4 py-2 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white">
+            <Sparkles className="size-4" /> GEN AIQ
+          </a>
           {(Object.keys(productFamilies) as ProductFamily[]).map((f) => (
             <a key={f} href={`#${f}`} className="shrink-0 rounded-lg px-4 py-2 text-sm font-semibold text-navy/70 transition hover:bg-mist hover:text-navy">
               {productFamilies[f].title}
@@ -61,9 +65,15 @@ export default function SolutionsPage() {
               <StaggerItem key={p.slug} className={cn("lg:col-span-2", i >= 3 && "lg:col-span-3")}>
                 <Link
                   href={`/solutions/${p.slug}`}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-navy p-8 text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-25px_rgba(23,35,52,0.8)]"
+                  className={cn(
+                    "group relative flex h-full flex-col overflow-hidden rounded-3xl p-8 text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-25px_rgba(23,35,52,0.8)]",
+                    p.flagship ? "bg-gradient-to-br from-navy via-navy to-brand-700 ring-2 ring-brand" : "bg-navy"
+                  )}
                 >
                   <div className="bg-grid absolute inset-0 opacity-70" />
+                  {p.flagship && (
+                    <span className="absolute top-8 right-16 rounded-full bg-brand px-3 py-1 text-[11px] font-semibold tracking-wide uppercase">Flagship AI</span>
+                  )}
                   <div className="absolute -top-20 -right-20 size-56 rounded-full bg-brand/0 blur-3xl transition-all duration-500 group-hover:bg-brand/30" />
                   <div className="relative flex items-start justify-between">
                     <span className="flex size-12 items-center justify-center rounded-xl bg-brand text-white"><Icon className="size-6" /></span>
@@ -79,6 +89,8 @@ export default function SolutionsPage() {
         </Stagger>
       </Section>
 
+      <GenAiqSpotlight />
+
       <FamilySection family="business-systems" letter="B" tone="mist" title="Business systems that run the core of your organization." />
       <FamilySection family="digital-products" letter="C" title="Digital products for connected, data-driven operations." />
 
@@ -93,7 +105,7 @@ export default function SolutionsPage() {
             className="mb-0"
           />
           <Reveal className="grid gap-3 sm:grid-cols-2">
-            {["Custom web & mobile platforms", "Enterprise system integrations", "API & data platform development", "Legacy modernization", "Cloud-native engineering", "Managed support & optimization"].map((t) => (
+            {["Custom AI solutions & AI integration", "Custom web & mobile platforms", "Enterprise system integrations", "API & data platform development", "Legacy modernization", "Cloud-native engineering"].map((t) => (
               <div key={t} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-[15px] text-white/80">
                 <Code2 className="size-5 shrink-0 text-brand" /> {t}
               </div>

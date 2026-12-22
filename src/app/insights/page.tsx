@@ -9,9 +9,9 @@ import { NewsletterForm } from "@/components/forms/newsletter-form"
 import { articles, formatDate, insightCategories } from "@/lib/data/insights"
 
 export const metadata: Metadata = {
-  title: "Insights — AI, Cloud & FinOps, Fintech, Web3 and Digital Transformation",
+  title: "Insights — Enterprise AI, Cloud & FinOps, Fintech, Web3 and Digital Transformation",
   description:
-    "Thought leadership from G-enov8 on enterprise digital transformation, AI & automation, FinOps & cloud, fintech & digital payments, Web3 and SME digitization.",
+    "Thought leadership from G-enov8 on Enterprise AI & intelligent automation, enterprise digital transformation, FinOps & cloud, fintech & digital payments, Web3 and SME digitization.",
   alternates: { canonical: "/insights" },
 }
 
@@ -23,7 +23,7 @@ export default function InsightsPage() {
         crumbs={[{ label: "Insights" }]}
         eyebrow="Insights"
         title={<>Ideas, Innovation and Insights for the <span className="text-gradient-brand">Digital Future.</span></>}
-        description="Practical perspectives on AI, cloud, fintech, emerging technology and transformation — for leaders building what comes next."
+        description="Practical perspectives on Enterprise AI, cloud, fintech, emerging technology and transformation, for leaders building what comes next."
       />
 
       <Section>

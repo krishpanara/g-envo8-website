@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Reveal } from "@/components/motion/reveal"
 import { CtaBanner, PageHero, Pill, Section } from "@/components/sections/primitives"
@@ -24,7 +24,7 @@ export default function IndustriesPage() {
         crumbs={[{ label: "Industries" }]}
         eyebrow="Industries"
         title={<>Transforming Industries Through <span className="text-gradient-brand">Intelligent Digital Solutions.</span></>}
-        description="Technology solutions for industries that move the economy — combining sector expertise, advisory practices and G-enov8 platforms."
+        description="Technology solutions for industries that move the economy, combining sector expertise, Enterprise AI, advisory practices and G-enov8 platforms."
       >
         <div className="mt-10 flex flex-wrap gap-2">
           {industries.map((i) => (
@@ -80,6 +80,17 @@ export default function IndustriesPage() {
                           </Link>
                         )
                       })}
+                    </div>
+                    <div className="mt-6 rounded-2xl bg-gradient-to-br from-brand-50 to-white p-5 ring-1 ring-brand/15">
+                      <p className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.14em] text-brand uppercase"><Sparkles className="size-3.5" /> Enterprise AI applications</p>
+                      <ul className="mt-3 grid gap-x-4 gap-y-2 sm:grid-cols-2">
+                        {ind.aiUseCases.map((u) => (
+                          <li key={u.title} className="flex items-start gap-2 text-sm font-medium text-navy">
+                            <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand" />
+                            {u.title}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                     <p className="mt-6 text-xs font-semibold tracking-[0.14em] text-slate-400 uppercase">Example use cases</p>
                     <ul className="mt-3 space-y-2">

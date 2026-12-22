@@ -27,7 +27,7 @@ export function Footer() {
           <div>
             <p className="eyebrow">Insights newsletter</p>
             <h2 className="mt-3 text-2xl font-bold sm:text-3xl">Ideas and insights for the digital future.</h2>
-            <p className="mt-2 text-white/60">Practical perspectives on AI, cloud, fintech and transformation — delivered occasionally.</p>
+            <p className="mt-2 text-white/60">Practical perspectives on Enterprise AI, cloud, fintech and transformation, delivered occasionally.</p>
           </div>
           <NewsletterForm tone="dark" />
         </div>
@@ -38,6 +38,7 @@ export function Footer() {
             <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/60">
               {site.positioning} {site.tagline}
             </p>
+            <p className="mt-3 max-w-sm text-sm font-semibold text-brand">{site.brandMessage}</p>
             <ul className="mt-6 space-y-3 text-sm text-white/70">
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-brand" />
