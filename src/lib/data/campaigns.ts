@@ -36,7 +36,7 @@ export const campaigns: Campaign[] = [
   {
     slug: "cloud-cost-assessment",
     eyebrow: "FinOps & Cloud",
-    title: "Request a Cloud Cost Assessment",
+    title: "Optimize Cloud Costs",
     description: "Find out where your cloud spend is going and where you can optimize — without slowing down your teams.",
     offer: "Cloud Cost Assessment",
     benefits: ["Spend and utilization baseline", "Allocation and tagging review", "Prioritized savings opportunities", "FinOps maturity snapshot"],
@@ -117,7 +117,7 @@ export const campaigns: Campaign[] = [
   {
     slug: "technology-partnership",
     eyebrow: "Partnerships",
-    title: "Apply for a Technology Partnership",
+    title: "Become a Technology Partner",
     description: "Partner with G-enov8 to bring innovative solutions to enterprises, institutions and SMEs in the Philippines and beyond.",
     offer: "Technology Partnership Application",
     benefits: ["Joint go-to-market opportunities", "Integration with GEN Suite platforms", "Reseller and referral programs", "Access to regional market expertise"],

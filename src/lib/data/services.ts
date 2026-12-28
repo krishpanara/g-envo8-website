@@ -140,7 +140,7 @@ export const services: Service[] = [
     ],
     industries: ["telecommunications", "banking-financial-services", "retail-ecommerce"],
     products: ["gen-pulse", "gen-nexus"],
-    offer: { label: "Request a Cloud Cost Assessment", href: "/get-started/cloud-cost-assessment" },
+    offer: { label: "Optimize Cloud Costs", href: "/get-started/cloud-cost-assessment" },
     keywords: ["FinOps Consulting", "Cloud Cost Optimization", "Multi-cloud Management"],
   },
   {

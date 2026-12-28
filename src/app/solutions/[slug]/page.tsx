@@ -8,7 +8,8 @@ import { CheckList, CtaBanner, PageHero, Pill, Section, SectionHeading } from "@
 import { ProductMockup } from "@/components/sections/product-mockup"
 import { InquiryForm } from "@/components/forms/inquiry-form"
 import { InquiryDialog } from "@/components/forms/inquiry-dialog"
-import { getProduct, productFamilies, products } from "@/lib/data/products"
+import { getProduct, isPreRelease, productFamilies, products } from "@/lib/data/products"
+import { MaturityBadge, MaturityPanel } from "@/components/sections/maturity"
 import { getService } from "@/lib/data/services"
 import { getIndustry } from "@/lib/data/industries"
 import { interestBySlug } from "@/lib/forms"
@@ -38,6 +39,7 @@ export default async function ProductPage({ params }: PageProps<"/solutions/[slu
   const relatedServices = product.services.map(getService).filter((s) => !!s)
   const relatedIndustries = product.industries.map(getIndustry).filter((i) => !!i)
   const siblings = products.filter((p) => p.family === product.family && p.slug !== product.slug)
+  const preRelease = isPreRelease(product)
   const interest = interestBySlug[product.slug]
 
   const jsonLd = {
@@ -79,15 +81,7 @@ export default async function ProductPage({ params }: PageProps<"/solutions/[slu
         }
         aside={<ProductMockup name={product.name} mockup={product.mockup} />}
       >
-        {product.status && (
-          <div className="mt-8 flex max-w-2xl gap-3 rounded-2xl border border-brand/30 bg-brand/10 p-4">
-            <span className="mt-1.5 size-2 shrink-0 animate-pulse-soft rounded-full bg-brand" />
-            <div>
-              <p className="text-sm font-bold text-white">Development status: {product.status.label}</p>
-              <p className="mt-1 text-sm leading-relaxed text-white/65">{product.status.detail}</p>
-            </div>
-          </div>
-        )}
+        <MaturityPanel product={product} />
       </PageHero>
 
       {/* Challenges + users */}
@@ -129,8 +123,14 @@ export default async function ProductPage({ params }: PageProps<"/solutions/[slu
       <Section tone="mist">
         <SectionHeading
           eyebrow="Key capabilities"
-          title={product.status ? "Intended capabilities." : "Core features."}
-          description={product.status ? "Capabilities are delivered in phases; availability for your organization is confirmed during scoping." : undefined}
+          title={preRelease ? "Intended capabilities." : "Core features."}
+          description={
+            preRelease
+              ? "Capabilities are delivered in phases; availability for your organization is confirmed during scoping."
+              : product.stage === "pilot"
+                ? "Delivered through scoped pilot programs; the configuration for your organization is confirmed during scoping."
+                : undefined
+          }
         />
         <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {product.features.map((f) => (
@@ -192,7 +192,7 @@ export default async function ProductPage({ params }: PageProps<"/solutions/[slu
               tone="dark"
               className="mt-8"
               items={
-                product.status
+                preRelease
                   ? ["Guided demonstration tailored to your use cases", "Current capabilities and development roadmap", "Pilot, integration and deployment options"]
                   : ["Tailored live product walkthrough", "Integration and deployment overview", "Pilot, subscription and implementation options"]
               }
@@ -215,6 +215,7 @@ export default async function ProductPage({ params }: PageProps<"/solutions/[slu
                 <SIcon className="size-7 text-brand" />
                 <p className="mt-4 font-heading text-lg font-bold text-navy">{p.name}</p>
                 <p className="text-sm text-slate-500">{p.category}</p>
+                <MaturityBadge stage={p.stage} className="mt-4" />
               </Link>
             )
           })}

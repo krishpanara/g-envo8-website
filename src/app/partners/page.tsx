@@ -33,7 +33,7 @@ export default function PartnersPage() {
         description="G-enov8 collaborates with like-minded AI, technology and growth providers and experts to expand access to innovative solutions and create sustainable business opportunities."
         actions={
           <>
-            <Button asChild variant="brand" size="xl"><Link href="#apply">Become a G-enov8 Partner <ArrowRight /></Link></Button>
+            <Button asChild variant="brand" size="xl"><Link href="#apply">Become a Technology Partner <ArrowRight /></Link></Button>
             <Button asChild variant="outline-light" size="xl"><Link href="#models">Partnership models</Link></Button>
           </>
         }

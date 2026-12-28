@@ -6,12 +6,14 @@ import { AnimatePresence, motion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 import { ProductMockup } from "@/components/sections/product-mockup"
 import { cn } from "@/lib/utils"
-import type { Mockup } from "@/lib/data/products"
+import type { Mockup, ProductStage } from "@/lib/data/products"
+import { MaturityBadge } from "@/components/sections/maturity"
 
 export type ShowcaseItem = {
   slug: string
   name: string
   category: string
+  stage: ProductStage
   summary: string
   features: string[]
   mockup: Mockup
@@ -43,8 +45,11 @@ export function SuiteShowcase({ items }: { items: ShowcaseItem[] }) {
                 <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-xl transition-colors [&_svg]:size-5", on ? "bg-brand text-white" : "bg-white/10 text-brand")}>
                   {p.icon}
                 </span>
-                <div className="min-w-0">
-                  <p className="font-heading text-lg font-bold text-white">{p.name}</p>
+                <div className="min-w-0 flex-1">
+                  <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-heading text-lg font-bold text-white">
+                    {p.name}
+                    <MaturityBadge stage={p.stage} tone="dark" className="font-sans" />
+                  </p>
                   <p className="truncate text-sm text-white/55">{p.category}</p>
                 </div>
               </div>

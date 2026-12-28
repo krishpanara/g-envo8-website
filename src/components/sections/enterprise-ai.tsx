@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button"
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
 import { Section, SectionHeading } from "@/components/sections/primitives"
 import { aiCapabilities, aiPositioning, technologyPillars } from "@/lib/data/ai"
-import { getProduct } from "@/lib/data/products"
+import { getProduct, productStages } from "@/lib/data/products"
+import { MaturityScale } from "@/components/sections/maturity"
 import { ctas } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -258,15 +259,16 @@ export function GenAiqSpotlight() {
             description={aiq.description}
             className="mb-8"
           />
-          {aiq.status && (
-            <Reveal className="mb-8 flex gap-3 rounded-2xl border border-brand/30 bg-brand/10 p-5">
-              <span className="mt-1.5 size-2 shrink-0 animate-pulse-soft rounded-full bg-brand" />
-              <div>
-                <p className="text-sm font-bold text-white">Development status: {aiq.status.label}</p>
-                <p className="mt-1 text-sm leading-relaxed text-white/65">{aiq.status.detail}</p>
-              </div>
-            </Reveal>
-          )}
+          <Reveal className="mb-8 rounded-2xl border border-brand/30 bg-brand/10 p-5">
+            <p className="flex items-center gap-2 text-sm font-bold text-white">
+              <span className="size-2 shrink-0 animate-pulse-soft rounded-full bg-brand" />
+              Product stage: {productStages[aiq.stage].label}
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-white/65">{aiq.status?.detail ?? productStages[aiq.stage].description}</p>
+            <div className="mt-4">
+              <MaturityScale stage={aiq.stage} />
+            </div>
+          </Reveal>
           <Reveal className="flex flex-wrap gap-3">
             <Button asChild variant="brand" size="xl">
               <Link href="/solutions/gen-aiq">Explore GEN AIQ <ArrowRight /></Link>

@@ -10,6 +10,7 @@ import { ctas } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { EnterpriseQuality } from "@/components/sections/trust"
 import { GenAiqSpotlight } from "@/components/sections/enterprise-ai"
+import { MaturityBadge, ProductMaturity } from "@/components/sections/maturity"
 
 export const metadata: Metadata = {
   title: "Solutions & Products — GEN Suite SaaS, ERP, CRM, E-commerce, IoT & GIS",
@@ -47,6 +48,7 @@ export default function SolutionsPage() {
               {productFamilies[f].title}
             </a>
           ))}
+          <a href="#maturity" className="shrink-0 rounded-lg px-4 py-2 text-sm font-semibold text-navy/70 transition hover:bg-mist hover:text-navy">Product Maturity</a>
           <a href="#custom" className="shrink-0 rounded-lg px-4 py-2 text-sm font-semibold text-navy/70 transition hover:bg-mist hover:text-navy">Custom Development</a>
         </div>
       </div>
@@ -56,7 +58,7 @@ export default function SolutionsPage() {
         <SectionHeading
           eyebrow="A · GEN Suite"
           title="Five flagship platforms for intelligent business growth."
-          description="SaaS platforms built from our consulting expertise — each one designed to operationalize a transformation priority."
+          description="SaaS platforms built from our consulting expertise — each one designed to operationalize a transformation priority, and each clearly labeled with its current stage."
         />
         <Stagger className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
           {productsByFamily("gen-suite").map((p, i) => {
@@ -79,7 +81,10 @@ export default function SolutionsPage() {
                     <span className="flex size-12 items-center justify-center rounded-xl bg-brand text-white"><Icon className="size-6" /></span>
                     <ArrowUpRight className="size-5 text-white/30 transition group-hover:text-brand" />
                   </div>
-                  <p className="relative mt-8 font-heading text-2xl font-extrabold">{p.name}</p>
+                  <div className="relative mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <p className="font-heading text-2xl font-extrabold">{p.name}</p>
+                    <MaturityBadge stage={p.stage} tone="dark" />
+                  </div>
                   <p className="relative text-sm font-semibold text-brand">{p.category}</p>
                   <p className="relative mt-4 text-[15px] leading-relaxed text-white/65">{p.summary}</p>
                 </Link>
@@ -93,6 +98,8 @@ export default function SolutionsPage() {
 
       <FamilySection family="business-systems" letter="B" tone="mist" title="Business systems that run the core of your organization." />
       <FamilySection family="digital-products" letter="C" title="Digital products for connected, data-driven operations." />
+
+      <ProductMaturity />
 
       {/* Custom development */}
       <Section tone="navy" id="custom">
@@ -149,7 +156,8 @@ function FamilySection({ family, letter, title, tone }: { family: ProductFamily;
                     <p className="text-sm font-semibold text-brand">{p.category}</p>
                   </div>
                 </div>
-                <p className="mt-5 text-[15px] leading-relaxed text-slate-600">{p.summary}</p>
+                <MaturityBadge stage={p.stage} className="mt-5 self-start" />
+                <p className="mt-4 text-[15px] leading-relaxed text-slate-600">{p.summary}</p>
                 <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-navy transition-all group-hover:gap-2.5 group-hover:text-brand">
                   View product <ArrowRight className="size-4" />
                 </span>

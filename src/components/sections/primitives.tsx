@@ -1,8 +1,9 @@
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight, ChevronRight, ClipboardCheck, Handshake, MonitorPlay, Sparkles, TrendingDown } from "lucide-react"
 import { Reveal } from "@/components/motion/reveal"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { ctas, pathways, site } from "@/lib/site"
 
 export function Section({ className, children, id, tone = "white" }: { className?: string; children: React.ReactNode; id?: string; tone?: "white" | "mist" | "navy" }) {
   return (
@@ -142,22 +143,24 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
 }
 
 export function CtaBanner({
-  title = "Let’s Build Your Next Digital Advantage.",
-  description = "Whether you are modernizing your enterprise, developing a digital platform, adopting AI or expanding your technology ecosystem, G-enov8 is ready to help.",
+  title = "Let’s Build What’s Next.",
+  description = "Bring us your business challenge. Let’s find the right technology solution.",
   actions,
+  showPathways = true,
 }: {
   title?: React.ReactNode
   description?: React.ReactNode
   actions?: { label: string; href: string; variant?: "brand" | "outline-light" }[]
+  /** Needs-based next steps (assessment, cloud, AI, demo, partnership). */
+  showPathways?: boolean
 }) {
   const buttons = actions ?? [
-    { label: "Book a Consultation", href: "/contact?type=consulting", variant: "brand" as const },
-    { label: "Request a Proposal", href: "/contact?type=proposal", variant: "outline-light" as const },
-    { label: "Become a Partner", href: "/partners#apply", variant: "outline-light" as const },
+    { label: ctas.consultation.label, href: ctas.consultation.href, variant: "brand" as const },
+    { label: ctas.proposal.label, href: ctas.proposal.href, variant: "outline-light" as const },
   ]
   return (
     <section className="relative px-5 py-20 sm:px-8 sm:py-24">
-      <Reveal className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-navy px-6 py-16 text-white sm:px-16 sm:py-20">
+      <Reveal className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-navy px-6 py-14 text-white sm:px-14 sm:py-20">
         <div className="bg-grid mask-radial pointer-events-none absolute inset-0" />
         <div className="pointer-events-none absolute -right-20 -bottom-40 h-[28rem] w-[28rem] rounded-full bg-brand/30 blur-[100px]" />
         <div className="pointer-events-none absolute -top-24 -left-20 h-72 w-72 rounded-full bg-brand/10 blur-[80px]" />
@@ -166,6 +169,10 @@ export function CtaBanner({
             <p className="eyebrow">Next step</p>
             <h2 className="mt-4 text-3xl leading-tight font-extrabold sm:text-5xl">{title}</h2>
             <p className="mt-5 max-w-2xl text-lg text-white/70">{description}</p>
+            <p className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand">
+              <span className="h-px w-6 bg-brand" />
+              {site.tagline}
+            </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch">
             {buttons.map((b) => (
@@ -178,10 +185,46 @@ export function CtaBanner({
             ))}
           </div>
         </div>
+
+        {showPathways && (
+          <div className="relative mt-12 border-t border-white/10 pt-10">
+            <p className="text-sm font-semibold text-white/60">Or choose the next step that fits your need</p>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {pathways.map((p) => {
+                const Icon = pathwayIcons[p.key]
+                return (
+                  <li key={p.key}>
+                    <Link
+                      href={p.href}
+                      className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition duration-300 hover:-translate-y-0.5 hover:border-brand/50 hover:bg-white/[0.07]"
+                    >
+                      <span className="flex size-10 items-center justify-center rounded-xl bg-brand/15 text-brand transition-colors group-hover:bg-brand group-hover:text-white">
+                        <Icon className="size-5" />
+                      </span>
+                      <span className="mt-4 text-xs text-white/50">{p.need}</span>
+                      <span className="mt-1 flex items-start justify-between gap-2 font-heading text-[15px] leading-snug font-bold text-white">
+                        {p.label}
+                        <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-white/40 transition group-hover:text-brand" />
+                      </span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        )}
       </Reveal>
     </section>
   )
 }
+
+const pathwayIcons = {
+  assessment: ClipboardCheck,
+  cloud: TrendingDown,
+  ai: Sparkles,
+  demo: MonitorPlay,
+  partner: Handshake,
+} as const
 
 export function IconCard({
   icon,

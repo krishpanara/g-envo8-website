@@ -76,10 +76,33 @@ export const accessibleInnovation = {
       text: "Extend better digital services to the citizens, members and communities who depend on you.",
     },
   ],
-  principles: [
-    { title: "Right-sized, never stripped-down", text: "Enterprise standards, scaled to your stage and budget." },
-    { title: "Start small, grow with confidence", text: "Modular platforms let you begin with what matters most." },
-    { title: "Practical over impressive", text: "We prioritize what your people will actually use." },
+  heart:
+    "Behind every organization are people with ambitious ideas: the bank modernizing for its customers, the agency serving its citizens, the cooperative bringing members online, the family business taking its first step into digital payments. They all deserve technology that works as hard as they do.",
+  positioning: "Premium standards. Proportionate investment.",
+  positioningDetail:
+    "G-enov8 is not a low-cost provider. We deliver the same quality, security and discipline enterprises expect, and remove the cost that does not create value.",
+  // Keep these to approaches G-enov8 actually applies in delivery.
+  approaches: [
+    {
+      key: "modular",
+      title: "Modular solutions",
+      text: "Start with the module that solves today's priority, then add capabilities as value is proven. No paying upfront for an entire suite.",
+    },
+    {
+      key: "rightsized",
+      title: "Right-sized implementations",
+      text: "Scope, team and architecture matched to your stage, size and budget. Enterprise standards, never stripped-down.",
+    },
+    {
+      key: "flexible",
+      title: "Flexible engagement models",
+      text: "Phased projects, pilots, PMO-as-a-Service and SaaS subscriptions, so investment follows results rather than running ahead of them.",
+    },
+    {
+      key: "optimization",
+      title: "Technology optimization",
+      text: "FinOps discipline and smart reuse of what you already own, so budget moves from waste to innovation.",
+    },
   ],
 } as const
 

@@ -45,8 +45,30 @@ export type Product = {
   /** Marks the lead product of its family (shown first, with extra prominence). */
   flagship?: boolean
   /** Product maturity shown on the product page, e.g. for platforms still in development. */
+  /** Maturity stage shown on every product. See productStages below. */
+  stage: ProductStage
+  /** Optional product-specific wording that replaces the stage's default description. */
   status?: { label: string; detail: string }
 }
+
+/* ─────────────── Product maturity ───────────────
+ * Every GEN product carries one honest stage label so enterprise buyers and partners
+ * can plan with confidence. Stages run in order; never label a product ahead of reality.
+ */
+export type ProductStage = "concept" | "development" | "pilot" | "available" | "launched"
+
+export const productStages: Record<ProductStage, { label: string; step: number; description: string }> = {
+  concept: { label: "Concept", step: 1, description: "In design and validation. We welcome early input from prospective clients and partners." },
+  development: { label: "In Development", step: 2, description: "Being built in phases. Guided demonstrations and pilot discussions are available on request." },
+  pilot: { label: "MVP / Pilot", step: 3, description: "A working product, deployed with selected organizations through scoped pilot programs." },
+  available: { label: "Available", step: 4, description: "Generally available for subscription or implementation, with onboarding and support." },
+  launched: { label: "Commercially Launched", step: 5, description: "In commercial use with clients, supported by an established release and support process." },
+}
+
+export const stageOrder: ProductStage[] = ["concept", "development", "pilot", "available", "launched"]
+
+/** True while capabilities are still being built (Concept or In Development). */
+export const isPreRelease = (p: Pick<Product, "stage">) => productStages[p.stage].step <= 2
 
 export const productFamilies: Record<ProductFamily, { title: string; description: string; href: string }> = {
   "gen-suite": {
@@ -66,12 +88,15 @@ export const productFamilies: Record<ProductFamily, { title: string; description
   },
 }
 
+// TODO: confirm each product's stage with the product team before launch. Defaults are
+// deliberately conservative: GEN AIQ is In Development and every other product is MVP / Pilot.
 export const products: Product[] = [
   // ───────────────────────── GEN Suite ─────────────────────────
   {
     slug: "gen-aiq",
     name: "GEN AIQ",
     family: "gen-suite",
+    stage: "development",
     category: "Enterprise AI Platform",
     icon: BrainCircuit,
     flagship: true,
@@ -79,9 +104,8 @@ export const products: Product[] = [
     summary: "AI readiness and use-case management, enterprise knowledge assistants, intelligent document and workflow automation, AI-assisted insights and built-in governance.",
     description:
       "GEN AIQ is the flagship AI platform of the GEN Suite. It is designed to take organizations from AI curiosity to governed, measurable adoption: prioritizing the right use cases, putting enterprise knowledge to work through secure AI assistants, automating document-heavy workflows and tracking adoption with governance built in.",
-    // TODO: confirm the current development stage with the GEN AIQ product team before launch.
     status: {
-      label: "In development · Demonstrations on request",
+      label: "In Development",
       detail:
         "GEN AIQ is being developed in phases. Guided demonstrations and pilot discussions are available on request; capability availability, deployment options and timelines are confirmed during scoping.",
     },
@@ -124,6 +148,7 @@ export const products: Product[] = [
     slug: "gen-pulse",
     name: "GEN Pulse",
     family: "gen-suite",
+    stage: "pilot",
     category: "Cloud Cost Intelligence Platform",
     icon: Activity,
     tagline: "See, allocate and optimize every cloud cost.",
@@ -156,6 +181,7 @@ export const products: Product[] = [
     slug: "gen-nexus",
     name: "GEN Nexus",
     family: "gen-suite",
+    stage: "pilot",
     category: "Transformation Portfolio Management Platform",
     icon: Gauge,
     tagline: "One source of truth for every transformation program.",
@@ -188,6 +214,7 @@ export const products: Product[] = [
     slug: "gen-flow",
     name: "GEN Flow",
     family: "gen-suite",
+    stage: "pilot",
     category: "Merchant Enablement & Digital Payments Platform",
     icon: QrCode,
     tagline: "Onboard merchants faster. Grow digital payments.",
@@ -220,6 +247,7 @@ export const products: Product[] = [
     slug: "gen-elevate",
     name: "GEN Elevate",
     family: "gen-suite",
+    stage: "pilot",
     category: "SME Growth & Digitization Platform",
     icon: Sprout,
     tagline: "Everything a small business needs to go digital and grow.",
@@ -253,6 +281,7 @@ export const products: Product[] = [
     slug: "gen-core",
     name: "GEN Core",
     family: "business-systems",
+    stage: "pilot",
     category: "ERP",
     icon: Building2,
     tagline: "Run your entire operation on one connected core.",
@@ -285,6 +314,7 @@ export const products: Product[] = [
     slug: "gen-engage",
     name: "GEN Engage",
     family: "business-systems",
+    stage: "pilot",
     category: "CRM",
     icon: Users,
     tagline: "Win more customers and keep them longer.",
@@ -317,6 +347,7 @@ export const products: Product[] = [
     slug: "gen-access",
     name: "GEN Access",
     family: "business-systems",
+    stage: "pilot",
     category: "Business & Self-Service Portals",
     icon: KeyRound,
     tagline: "Secure self-service for every stakeholder.",
@@ -350,6 +381,7 @@ export const products: Product[] = [
     slug: "gen-commerce",
     name: "GEN Commerce",
     family: "digital-products",
+    stage: "pilot",
     category: "E-commerce & Marketplaces",
     icon: ShoppingCart,
     tagline: "Launch and scale B2C, B2B and marketplace commerce.",
@@ -382,6 +414,7 @@ export const products: Product[] = [
     slug: "gen-connect",
     name: "GEN Connect",
     family: "digital-products",
+    stage: "pilot",
     category: "IoT & Connected Device Management",
     icon: RadioTower,
     tagline: "Monitor, manage and maintain every connected asset.",
@@ -414,6 +447,7 @@ export const products: Product[] = [
     slug: "gen-terrain",
     name: "GEN Terrain",
     family: "digital-products",
+    stage: "pilot",
     category: "GIS & Geospatial Intelligence",
     icon: Map,
     tagline: "Make better decisions with location intelligence.",

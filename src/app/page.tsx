@@ -26,6 +26,7 @@ import { ArticleCard } from "@/components/sections/article-card"
 import { Illustration } from "@/components/sections/illustration"
 import { AccessibleInnovation, EnterpriseQuality, PartnershipPromise } from "@/components/sections/trust"
 import { EnterpriseAiSection } from "@/components/sections/enterprise-ai"
+import { BusinessOutcomes } from "@/components/sections/outcomes"
 import { services } from "@/lib/data/services"
 import { getProduct, productsByFamily } from "@/lib/data/products"
 import { industries } from "@/lib/data/industries"
@@ -41,6 +42,7 @@ export default function HomePage() {
       slug: p.slug,
       name: p.name,
       category: p.category,
+      stage: p.stage,
       summary: p.summary,
       features: p.features.slice(0, 4).map((f) => f.title),
       mockup: p.mockup,
@@ -182,6 +184,9 @@ export default function HomePage() {
 
       {/* ───────────── Accessible innovation ───────────── */}
       <AccessibleInnovation />
+
+      {/* ───────────── Business priorities (Transform · Optimize · Automate · Connect · Grow) ───────────── */}
+      <BusinessOutcomes />
 
       {/* ───────────── 3. SERVICES ───────────── */}
       <Section tone="mist" id="services">
@@ -409,7 +414,7 @@ export default function HomePage() {
       </Section>
 
       {/* ───────────── Enterprise-grade quality ───────────── */}
-      <EnterpriseQuality tone="mist" />
+      <EnterpriseQuality tone="mist" showMethodology={false} />
 
       {/* ───────────── 8. APPROACH ───────────── */}
       <Section>

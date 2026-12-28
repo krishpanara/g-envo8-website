@@ -4,7 +4,11 @@ import {
   BadgeCheck,
   Blocks,
   Building2,
+  Boxes,
   Cable,
+  CalendarRange,
+  Gauge,
+  Ruler,
   ClipboardCheck,
   Code2,
   Compass,
@@ -21,6 +25,7 @@ import { Button } from "@/components/ui/button"
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
 import { Section, SectionHeading } from "@/components/sections/primitives"
 import { accessibleInnovation, enterpriseQuality, partnershipLifecycle, partnershipPromiseDetail } from "@/lib/data/company"
+import { engagementProcess } from "@/lib/data/services"
 import { ctas } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -35,7 +40,7 @@ const qualityIcons = {
   quality: BadgeCheck,
 } as const
 
-export function EnterpriseQuality({ tone = "white" }: { tone?: "white" | "mist" }) {
+export function EnterpriseQuality({ tone = "white", showMethodology = true }: { tone?: "white" | "mist"; showMethodology?: boolean }) {
   return (
     <Section tone={tone} id="enterprise-quality">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.45fr] lg:gap-16">
@@ -87,6 +92,47 @@ export function EnterpriseQuality({ tone = "white" }: { tone?: "white" | "mist" 
           })}
         </Stagger>
       </div>
+
+      {/* Implementation methodology + support */}
+      {showMethodology && (
+      <Reveal className="mt-14 overflow-hidden rounded-3xl border border-navy/10 bg-white">
+        <div className="grid lg:grid-cols-[1fr_2.4fr]">
+          <div className="bg-navy p-7 text-white sm:p-9">
+            <p className="text-xs font-bold tracking-wider text-brand uppercase">Implementation methodology</p>
+            <p className="mt-3 font-heading text-2xl leading-tight font-extrabold">A proven path from challenge to outcome.</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-white/65">
+              Every engagement follows the same disciplined steps, with clear ownership, reporting and support after go-live.
+            </p>
+          </div>
+          <ol className="grid gap-px bg-navy/10 sm:grid-cols-2 lg:grid-cols-5">
+            {engagementProcess.map((s) => (
+              <li key={s.step} className="bg-white p-6">
+                <span className="font-heading text-sm font-bold text-brand">{s.step}</span>
+                <p className="mt-2 font-heading text-lg font-extrabold text-navy">{s.title}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{s.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="grid gap-4 border-t border-navy/10 p-6 sm:grid-cols-3 sm:p-7">
+          {[
+            { icon: LifeBuoy, title: "Hypercare after go-live", text: "Focused support while new systems settle into daily operations." },
+            { icon: ShieldCheck, title: "Ongoing support & maintenance", text: "Monitoring, fixes, updates and security patching planned from the start." },
+            { icon: Rocket, title: "Continuous optimization", text: "Regular reviews to improve adoption, performance and value over time." },
+          ].map((c) => (
+            <div key={c.title} className="flex gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand">
+                <c.icon className="size-5" />
+              </span>
+              <div>
+                <p className="font-bold text-navy">{c.title}</p>
+                <p className="mt-0.5 text-sm leading-relaxed text-slate-600">{c.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+      )}
     </Section>
   )
 }
@@ -94,6 +140,7 @@ export function EnterpriseQuality({ tone = "white" }: { tone?: "white" | "mist" 
 /* ════════════════════ Accessible innovation ════════════════════ */
 
 const audienceIcons = { enterprise: Building2, sme: Sprout, institution: Landmark } as const
+const approachIcons = { modular: Boxes, rightsized: Ruler, flexible: CalendarRange, optimization: Gauge } as const
 
 export function AccessibleInnovation() {
   const a = accessibleInnovation
@@ -114,6 +161,7 @@ export function AccessibleInnovation() {
               Advanced technology should not be a <span className="text-gradient-brand">privilege</span> reserved for large corporations.
             </h2>
             <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-slate-700 sm:text-xl">{a.promise}</p>
+            <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-slate-500 italic sm:text-lg">{a.heart}</p>
           </Reveal>
 
           <Stagger className="mt-14 grid gap-5 md:grid-cols-3">
@@ -133,24 +181,34 @@ export function AccessibleInnovation() {
             })}
           </Stagger>
 
-          <div className="mt-14 grid items-center gap-10 border-t border-navy/10 pt-12 lg:grid-cols-[1.15fr_1fr]">
-            <Reveal>
+          <div className="mt-14 grid gap-10 border-t border-navy/10 pt-12 lg:grid-cols-[1fr_1.25fr] lg:gap-14">
+            <Reveal className="lg:self-center">
               <Quote className="size-9 text-brand/40" aria-hidden="true" />
               <p className="mt-3 font-heading text-xl leading-relaxed font-semibold text-navy sm:text-2xl">{a.meaning}</p>
+              <div className="mt-8 rounded-2xl bg-navy p-6 text-white">
+                <p className="font-heading text-lg font-extrabold text-brand">{a.positioning}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-white/75">{a.positioningDetail}</p>
+              </div>
             </Reveal>
-            <Stagger className="grid gap-3">
-              {a.principles.map((p, i) => (
-                <StaggerItem key={p.title}>
-                  <div className="flex items-start gap-4 rounded-xl bg-white/70 p-4 ring-1 ring-navy/5">
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-navy font-heading text-sm font-bold text-white">{i + 1}</span>
-                    <div>
-                      <p className="font-bold text-navy">{p.title}</p>
-                      <p className="text-sm text-slate-600">{p.text}</p>
-                    </div>
-                  </div>
-                </StaggerItem>
-              ))}
-            </Stagger>
+            <div>
+              <p className="font-heading text-sm font-bold tracking-wide text-navy uppercase">How we make enterprise-grade achievable</p>
+              <Stagger className="mt-4 grid gap-3 sm:grid-cols-2">
+                {a.approaches.map((p) => {
+                  const Icon = approachIcons[p.key]
+                  return (
+                    <StaggerItem key={p.key}>
+                      <div className="h-full rounded-2xl bg-white/80 p-5 ring-1 ring-navy/5 transition duration-300 hover:-translate-y-0.5 hover:ring-brand/30">
+                        <span className="flex size-10 items-center justify-center rounded-xl bg-navy text-white">
+                          <Icon className="size-5" />
+                        </span>
+                        <p className="mt-4 font-bold text-navy">{p.title}</p>
+                        <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{p.text}</p>
+                      </div>
+                    </StaggerItem>
+                  )
+                })}
+              </Stagger>
+            </div>
           </div>
         </div>
       </div>

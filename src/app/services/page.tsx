@@ -11,6 +11,7 @@ import { ctas } from "@/lib/site"
 import { EnterpriseQuality } from "@/components/sections/trust"
 import { Illustration } from "@/components/sections/illustration"
 import { TechnologyPillars } from "@/components/sections/enterprise-ai"
+import { BusinessOutcomes } from "@/components/sections/outcomes"
 
 export const metadata: Metadata = {
   title: "Services — Technology Consulting & Digital Transformation",
@@ -34,6 +35,8 @@ export default function ServicesPage() {
           </>
         }
       />
+
+      <BusinessOutcomes />
 
       <Section tone="mist">
         <SectionHeading
@@ -130,7 +133,7 @@ export default function ServicesPage() {
         </Stagger>
       </Section>
 
-      <EnterpriseQuality />
+      <EnterpriseQuality showMethodology={false} />
 
       <CtaBanner />
     </>

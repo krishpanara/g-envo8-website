@@ -12,7 +12,7 @@ export const site = {
   /** Supporting brand message (AI-forward positioning). */
   brandMessage: "Enterprise AI. Intelligent Technology. Accessible Innovation.",
   description:
-    "G-enov8 Technologies is an Enterprise AI and digital transformation partner. We help enterprises, financial institutions, government and SMEs adopt AI and intelligent automation, and modernize through cloud & FinOps, fintech and SaaS platforms.",
+    "G-enov8 Technologies is an Enterprise AI and digital transformation partner. We help enterprises, financial institutions, government and SMEs adopt AI and intelligent automation, and modernize through cloud & FinOps, fintech and SaaS platforms. Enterprise-Grade Solutions. Without the Enterprise Price Tag.",
   email: "connect@genov8tech.io",
   executiveEmail: "reyna.genove@genov8tech.io",
   address: {
@@ -50,7 +50,17 @@ export const ctas = {
   exploreAi: { label: "Explore Enterprise AI", href: "/services/enterprise-ai" },
   proposal: { label: "Request a Proposal", href: "/contact?type=proposal" },
   demo: { label: "Request a Product Demo", href: "/get-started/product-demo" },
-  assessment: { label: "Request an Assessment", href: "/get-started/digital-maturity-assessment" },
-  partner: { label: "Become a Partner", href: "/partners#apply" },
+  assessment: { label: "Request a Digital Maturity Assessment", href: "/get-started/digital-maturity-assessment" },
+  cloud: { label: "Optimize Cloud Costs", href: "/get-started/cloud-cost-assessment" },
+  partner: { label: "Become a Technology Partner", href: "/partners#apply" },
   contact: { label: "Contact Our Team", href: "/contact" },
 } as const
+
+/** Needs-based next steps, shown in the closing call to action across the site. */
+export const pathways = [
+  { key: "assessment", need: "Not sure where to start?", ...ctas.assessment },
+  { key: "cloud", need: "Cloud bills keep growing?", ...ctas.cloud },
+  { key: "ai", need: "Ready to put AI to work?", ...ctas.exploreAi },
+  { key: "demo", need: "Evaluating a platform?", ...ctas.demo },
+  { key: "partner", need: "Want to grow together?", ...ctas.partner },
+] as const

@@ -6,7 +6,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
 import { CtaBanner, PageHero, Section, SectionHeading } from "@/components/sections/primitives"
 import { businessStructure, differentiators, mission, vision } from "@/lib/data/company"
 import { ctas, site } from "@/lib/site"
-import { AccessibleInnovation, PartnershipPromise } from "@/components/sections/trust"
+import { AccessibleInnovation, EnterpriseQuality, PartnershipPromise } from "@/components/sections/trust"
 import { Illustration } from "@/components/sections/illustration"
 import { TechnologyPillars } from "@/components/sections/enterprise-ai"
 
@@ -165,6 +165,9 @@ export default function AboutPage() {
           ))}
         </Stagger>
       </Section>
+
+      {/* Enterprise-grade quality */}
+      <EnterpriseQuality tone="mist" />
 
       {/* Strategic partnership */}
       <PartnershipPromise showCta={false} />
