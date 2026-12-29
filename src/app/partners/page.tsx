@@ -10,17 +10,17 @@ import { Illustration } from "@/components/sections/illustration"
 import { aiPartnership } from "@/lib/data/ai"
 
 export const metadata: Metadata = {
-  title: "Partners — AI, Technology, Reseller & Strategic Partnerships",
+  title: "Partners — Technology & Strategic Partnerships",
   description:
-    "Partner with G-enov8 Technologies: AI technology and solution partnerships, joint commercialization, technology and integration partnerships, reseller and channel programs, strategic alliances and business development, in the Philippines and internationally.",
+    "Partner with G-enov8 Technologies: AI and technology partnerships, channel partnerships, strategic alliances and business development, in the Philippines and internationally.",
   alternates: { canonical: "/partners" },
 }
 
 const types = [
-  { icon: <Plug />, title: "Technology partnerships", description: "Integrate your AI, data or software platform with GEN Suite and G-enov8 solutions to deliver more complete outcomes for clients." },
-  { icon: <Store />, title: "Reseller & channel partnerships", description: "Offer GEN Suite platforms and G-enov8 business systems to your customers and markets." },
+  { icon: <Plug />, title: "Technology partnerships", description: "Bring complementary AI, data or software capabilities to more organizations, together with G-enov8." },
+  { icon: <Store />, title: "Channel partnerships", description: "Help bring G-enov8 solutions to more customers and markets." },
   { icon: <Network />, title: "Strategic alliances", description: "Co-create programs and solutions for enterprises, institutions, government and SMEs." },
-  { icon: <TrendingUp />, title: "Business development partnerships", description: "Collaborate on joint go-to-market, referrals and new market entry." },
+  { icon: <TrendingUp />, title: "Business development partnerships", description: "Collaborate on new opportunities and market entry." },
 ]
 
 export default function PartnersPage() {
@@ -101,15 +101,15 @@ export default function PartnersPage() {
             tone="dark"
             eyebrow="Why partner with us"
             title="Grow together across the Philippines and beyond."
-            description="We combine consulting relationships, a growing product ecosystem and on-the-ground market knowledge — and we welcome international partners."
+            description="We bring enterprise experience, innovative solutions and on-the-ground market knowledge — and we welcome international partners."
             className="mb-0"
           />
           <Stagger className="grid gap-4 sm:grid-cols-2">
             {[
               { icon: <Handshake />, t: "Access to enterprise, government and SME clients" },
-              { icon: <Rocket />, t: "Joint AI and GEN Suite solutions" },
+              { icon: <Rocket />, t: "Innovative AI and digital solutions" },
               { icon: <Globe2 />, t: "Philippine home market, international outlook" },
-              { icon: <Repeat />, t: "Recurring SaaS and services opportunities" },
+              { icon: <Repeat />, t: "Long-term growth opportunities" },
             ].map((b) => (
               <StaggerItem key={b.t}>
                 <div className="flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
@@ -139,7 +139,7 @@ export default function PartnersPage() {
             <p className="eyebrow"><span className="h-px w-6 bg-brand" />Partnership inquiry</p>
             <h2 className="mt-4 text-3xl font-extrabold text-navy sm:text-4xl">Become a G-enov8 Partner.</h2>
             <p className="mt-4 text-lg text-slate-600">Partners from any country are welcome. Share your details and proposal, and our partnerships team will be in touch.</p>
-            <CheckList className="mt-8" items={["International partner inquiries welcome", "AI, technology, reseller, referral and alliance models", "Response within five business days"]} />
+            <CheckList className="mt-8" items={["International partner inquiries welcome", "Flexible partnership models", "Response within five business days"]} />
           </Reveal>
           <Reveal delay={0.1} className="rounded-3xl bg-white p-6 shadow-sm sm:p-10">
             <InquiryForm variant="partner" defaultInquiryType="Strategic partnership" />

@@ -93,15 +93,15 @@ export function EnterpriseQuality({ tone = "white", showMethodology = true }: { 
         </Stagger>
       </div>
 
-      {/* Implementation methodology + support */}
+      {/* Our approach to client success + support */}
       {showMethodology && (
       <Reveal className="mt-14 overflow-hidden rounded-3xl border border-navy/10 bg-white">
         <div className="grid lg:grid-cols-[1fr_2.4fr]">
           <div className="bg-navy p-7 text-white sm:p-9">
-            <p className="text-xs font-bold tracking-wider text-brand uppercase">Implementation methodology</p>
-            <p className="mt-3 font-heading text-2xl leading-tight font-extrabold">A proven path from challenge to outcome.</p>
+            <p className="text-xs font-bold tracking-wider text-brand uppercase">How we work</p>
+            <p className="mt-3 font-heading text-2xl leading-tight font-extrabold">Our Approach to Client Success</p>
             <p className="mt-3 text-[15px] leading-relaxed text-white/65">
-              Every engagement follows the same disciplined steps, with clear ownership, reporting and support after go-live.
+              A clear, collaborative path from your business challenge to lasting results, with support after go-live.
             </p>
           </div>
           <ol className="grid gap-px bg-navy/10 sm:grid-cols-2 lg:grid-cols-5">

@@ -58,7 +58,7 @@ export default function SolutionsPage() {
         <SectionHeading
           eyebrow="A · GEN Suite"
           title="Five flagship platforms for intelligent business growth."
-          description="SaaS platforms built from our consulting expertise — each one designed to operationalize a transformation priority, and each clearly labeled with its current stage."
+          description="Platforms designed to help organizations work smarter and grow, each clearly labeled with its current stage."
         />
         <Stagger className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
           {productsByFamily("gen-suite").map((p, i) => {
@@ -108,7 +108,7 @@ export default function SolutionsPage() {
             tone="dark"
             eyebrow="D · Custom technology development"
             title="Tailored enterprise platforms and integrations."
-            description="When off-the-shelf is not enough, our engineering team designs and builds custom software, integrations and digital platforms — aligned with your architecture, security and growth plans."
+            description="When off-the-shelf is not enough, we design and build custom software and digital platforms around your processes, security needs and growth plans."
             className="mb-0"
           />
           <Reveal className="grid gap-3 sm:grid-cols-2">

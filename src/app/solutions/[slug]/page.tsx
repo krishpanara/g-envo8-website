@@ -4,13 +4,13 @@ import { notFound } from "next/navigation"
 import { ArrowRight, CircleDot, Plug, Sparkles, Users2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
-import { CheckList, CtaBanner, PageHero, Pill, Section, SectionHeading } from "@/components/sections/primitives"
+import { CheckList, CtaBanner, PageHero, Section, SectionHeading } from "@/components/sections/primitives"
+import { ProcessSteps } from "@/components/sections/process-steps"
 import { ProductMockup } from "@/components/sections/product-mockup"
 import { InquiryForm } from "@/components/forms/inquiry-form"
 import { InquiryDialog } from "@/components/forms/inquiry-dialog"
 import { getProduct, isPreRelease, productFamilies, products } from "@/lib/data/products"
 import { MaturityBadge, MaturityPanel } from "@/components/sections/maturity"
-import { getService } from "@/lib/data/services"
 import { getIndustry } from "@/lib/data/industries"
 import { interestBySlug } from "@/lib/forms"
 
@@ -36,11 +36,17 @@ export default async function ProductPage({ params }: PageProps<"/solutions/[slu
 
   const Icon = product.icon
   const family = productFamilies[product.family]
-  const relatedServices = product.services.map(getService).filter((s) => !!s)
   const relatedIndustries = product.industries.map(getIndustry).filter((i) => !!i)
   const siblings = products.filter((p) => p.family === product.family && p.slug !== product.slug)
   const preRelease = isPreRelease(product)
   const interest = interestBySlug[product.slug]
+  const isAi = product.slug === "gen-aiq"
+  // "How it works" for every GEN Suite product; GEN AIQ uses AI-specific wording.
+  const howItWorks = [
+    { title: "Discover", description: `Understand your business objectives, challenges and ${isAi ? "AI " : ""}opportunities.` },
+    { title: "Evaluate", description: "Identify potential opportunities, priorities and organizational considerations." },
+    { title: "Plan", description: `Define recommended initiatives and practical next steps for ${isAi ? "AI " : ""}adoption.` },
+  ]
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -168,18 +174,22 @@ export default async function ProductPage({ params }: PageProps<"/solutions/[slu
         <Reveal className="mt-6 grid gap-6 rounded-3xl border border-dashed border-navy/20 bg-mist/50 p-8 sm:grid-cols-[auto_1fr_auto] sm:items-center">
           <Plug className="size-8 text-brand" />
           <div>
-            <p className="font-heading text-lg font-bold text-navy">Integrations, deployment & pricing</p>
+            <p className="font-heading text-lg font-bold text-navy">Deployment & pricing</p>
             <p className="mt-1 text-slate-600">
-              Integration options, deployment models and subscription pricing are tailored to each organization. Ask our team for details during your demo.
+              Deployment options and subscription pricing are tailored to each organization. Ask our team for details during your demo.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {relatedServices.map((s) => (
-              <Link key={s.slug} href={`/services/${s.slug}`}><Pill>{s.shortTitle} →</Pill></Link>
-            ))}
-          </div>
+          <Button asChild variant="outline-navy" size="lg"><Link href="#demo">Talk to our team <ArrowRight /></Link></Button>
         </Reveal>
       </Section>
+
+      {/* How it works */}
+      {product.family === "gen-suite" && (
+        <Section tone="mist">
+          <SectionHeading eyebrow={product.name} title="How it works" align="center" />
+          <ProcessSteps steps={howItWorks} />
+        </Section>
+      )}
 
       {/* Demo form */}
       <Section tone="navy" id="demo">
@@ -193,8 +203,8 @@ export default async function ProductPage({ params }: PageProps<"/solutions/[slu
               className="mt-8"
               items={
                 preRelease
-                  ? ["Guided demonstration tailored to your use cases", "Current capabilities and development roadmap", "Pilot, integration and deployment options"]
-                  : ["Tailored live product walkthrough", "Integration and deployment overview", "Pilot, subscription and implementation options"]
+                  ? ["Guided demonstration tailored to your use cases", "Current capabilities and availability", "Pilot and deployment options"]
+                  : ["Tailored live product walkthrough", "Deployment and onboarding overview", "Pilot, subscription and implementation options"]
               }
             />
           </Reveal>

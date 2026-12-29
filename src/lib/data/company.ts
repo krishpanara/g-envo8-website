@@ -14,18 +14,22 @@ export const approach = [
   { step: "T", title: "TRANSFORM", description: "Implement, optimize and scale — with platforms and support that sustain results." },
 ]
 
-export const businessStructure = [
+/** Customer-facing solution areas (About page). Describe benefits, not internal teams. */
+export const solutionAreas = [
   {
-    title: "Advisory Practices",
-    items: ["Enterprise AI & intelligent automation", "Digital transformation", "FinOps & cloud", "Web3 readiness", "Fintech and payments", "PMO-as-a-Service"],
+    title: "Technology Advisory",
+    description: "Clear direction for technology decisions, so every investment supports your business goals.",
+    items: ["Enterprise AI & automation strategy", "Digital transformation roadmaps", "Cloud & FinOps optimization", "Fintech, payments & Web3 readiness", "Program governance & PMO"],
   },
   {
-    title: "SaaS & Engineering",
-    items: ["GEN AIQ & GEN Suite", "AI integration & development", "ERP, CRM and portals", "E-commerce, IoT and GIS", "Software engineering", "Product development"],
+    title: "Digital Solutions",
+    description: "Modern platforms and software that help your organization operate smarter and serve customers better.",
+    items: ["AI-enabled business solutions", "ERP, CRM & self-service portals", "E-commerce, IoT & geospatial solutions", "Custom software development", "SME digitization solutions"],
   },
   {
-    title: "Growth, Impact & Delivery",
-    items: ["Business development", "Sales and marketing", "SME acceleration", "Merchant onboarding", "Program governance", "Impact reporting"],
+    title: "Implementation & Support",
+    description: "Hands-on rollout, adoption and ongoing support, so results last well beyond go-live.",
+    items: ["Implementation & rollout", "Training & change adoption", "Hypercare after go-live", "Ongoing support & maintenance", "Continuous optimization"],
   },
 ]
 
@@ -44,7 +48,7 @@ export const partnershipPromiseDetail =
 /** Full-lifecycle engagement: what G-enov8 does beyond selling software. */
 export const partnershipLifecycle = [
   { key: "advise", title: "Advise", text: "Clarify priorities, risks and the opportunities worth pursuing." },
-  { key: "design", title: "Design", text: "Shape the architecture, roadmap and operating model that fit." },
+  { key: "design", title: "Design", text: "Shape the solution and roadmap that fit your goals." },
   { key: "develop", title: "Develop", text: "Build and configure platforms and custom solutions." },
   { key: "integrate", title: "Integrate", text: "Connect new capabilities with the systems you already run." },
   { key: "implement", title: "Implement", text: "Lead rollout, adoption and change with your teams." },
@@ -114,7 +118,7 @@ export const enterpriseQuality = [
   {
     key: "architecture",
     title: "Scalable, modular architecture",
-    text: "Cloud-ready, modular solutions designed to start focused and scale with your users, data and operations.",
+    text: "Solutions designed to start focused and scale with your users, data and operations.",
   },
   {
     key: "security",
@@ -124,7 +128,7 @@ export const enterpriseQuality = [
   {
     key: "integration",
     title: "Integration & interoperability",
-    text: "API-first design that connects with your existing systems, payment rails and data sources.",
+    text: "Solutions designed to work with the systems and data you already rely on.",
   },
   {
     key: "governance",

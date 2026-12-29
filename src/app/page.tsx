@@ -28,7 +28,7 @@ import { AccessibleInnovation, EnterpriseQuality, PartnershipPromise } from "@/c
 import { EnterpriseAiSection } from "@/components/sections/enterprise-ai"
 import { BusinessOutcomes } from "@/components/sections/outcomes"
 import { services } from "@/lib/data/services"
-import { getProduct, productsByFamily } from "@/lib/data/products"
+import { productsByFamily } from "@/lib/data/products"
 import { industries } from "@/lib/data/industries"
 import { articles } from "@/lib/data/insights"
 import { differentiators, approach } from "@/lib/data/company"
@@ -132,7 +132,7 @@ export default function HomePage() {
 
       <Marquee items={["Enterprise AI", "Intelligent Automation", "Generative AI", "Data Intelligence", "Technology Consulting", "Digital Transformation", "SaaS Platforms", "FinOps & Cloud", "Fintech & Payments", "Web3 Readiness", "SME Acceleration"]} />
 
-      {/* ───────────── Enterprise AI (lead pillar) ───────────── */}
+      {/* ───────────── Enterprise AI ───────────── */}
       <EnterpriseAiSection />
 
       {/* ───────────── 2. COMPANY INTRODUCTION ───────────── */}
@@ -140,7 +140,7 @@ export default function HomePage() {
         <SectionHeading
           eyebrow="Who we are"
           title={<>Your Partner in Business and <span className="text-brand">Technology Transformation.</span></>}
-          description="G-enov8 is an integrated consulting and technology solutions company — we advise, design, develop, integrate, implement and support the technology that moves organizations forward."
+          description="G-enov8 is a technology consulting and digital transformation company helping organizations modernize operations, improve efficiency and adopt innovative business solutions."
         />
         <Stagger className="grid gap-5 md:grid-cols-3">
           {[
@@ -171,7 +171,7 @@ export default function HomePage() {
             { icon: <Landmark />, title: "Enterprises & financial institutions", text: "Transformation, governance, technology optimization and scalable platforms." },
             { icon: <Building />, title: "Government & public sector", text: "Digital government, citizen platforms, financial inclusion and program delivery." },
             { icon: <Store />, title: "SMEs & cooperatives", text: "Affordable digitization, business tools, digital payments and growth." },
-            { icon: <Handshake />, title: "Strategic partners", text: "Integration, reseller opportunities, alliances and joint business development." },
+            { icon: <Handshake />, title: "Strategic partners", text: "Technology collaboration, alliances and shared growth opportunities." },
           ].map((a) => (
             <div key={a.title} className="bg-white p-6 sm:p-7">
               <span className="text-brand [&_svg]:size-6">{a.icon}</span>
@@ -193,7 +193,7 @@ export default function HomePage() {
         <SectionHeading
           eyebrow="What we do"
           title="Technology consulting that moves business transformation forward."
-          description="Seven advisory and delivery practices, led by Enterprise AI, each connected to the platforms that help put recommendations into action."
+          description="Seven advisory practices that help organizations adopt AI, modernize operations and grow with confidence."
           action={
             <Button asChild variant="outline-navy" size="lg">
               <Link href="/services">
@@ -235,7 +235,7 @@ export default function HomePage() {
           tone="dark"
           eyebrow="GEN Suite"
           title={<>Future-Ready Platforms for <span className="text-gradient-brand">Intelligent Business Growth.</span></>}
-          description="Five flagship SaaS platforms that turn strategy into everyday operations, led by GEN AIQ for enterprise AI, alongside cloud cost intelligence, portfolio management, payments and SME growth."
+          description="Five flagship platforms for intelligent business growth: enterprise AI, cloud cost intelligence, portfolio management, digital payments and SME growth."
           action={
             <div className="flex flex-wrap gap-3">
               <Button asChild variant="brand" size="lg">
@@ -301,46 +301,6 @@ export default function HomePage() {
         </Stagger>
       </Section>
 
-      {/* ───────────── Consulting × SaaS ecosystem ───────────── */}
-      <Section tone="mist">
-        <SectionHeading
-          eyebrow="One connected ecosystem"
-          title="Consulting and platforms that reinforce each other."
-          description="Every advisory practice connects to a GEN Suite platform — so insights turn into operating capability, not shelf-ware."
-          align="center"
-        />
-        <Stagger className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {[
-            ["enterprise-ai", "gen-aiq"],
-            ["finops-cloud", "gen-pulse"],
-            ["fintech-payments", "gen-flow"],
-            ["pmo", "gen-nexus"],
-            ["sme-acceleration", "gen-elevate"],
-            ["digital-transformation", "gen-core"],
-          ].map(([sSlug, pSlug]) => {
-            const s = services.find((x) => x.slug === sSlug)!
-            const p = getProduct(pSlug)!
-            return (
-              <StaggerItem key={sSlug}>
-                <div className="group flex h-full items-stretch gap-3 rounded-2xl border border-navy/10 bg-white p-4 transition hover:border-brand/30 hover:shadow-md">
-                  <Link href={`/services/${s.slug}`} className="min-w-0 flex-1 rounded-xl bg-mist px-4 py-3 transition hover:bg-brand-50">
-                    <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">Service</p>
-                    <p className="text-sm leading-snug font-semibold text-navy">{s.shortTitle}</p>
-                  </Link>
-                  <span className="flex size-8 shrink-0 items-center justify-center self-center rounded-full bg-brand text-white transition group-hover:scale-110">
-                    <ArrowRight className="size-4" />
-                  </span>
-                  <Link href={`/solutions/${p.slug}`} className="min-w-0 flex-1 rounded-xl bg-navy px-4 py-3 transition hover:bg-navy-800">
-                    <p className="text-[11px] font-semibold tracking-wider text-brand uppercase">Platform</p>
-                    <p className="text-sm leading-snug font-semibold text-white">{p.name}</p>
-                  </Link>
-                </div>
-              </StaggerItem>
-            )
-          })}
-        </Stagger>
-      </Section>
-
       {/* ───────────── 6. INDUSTRIES ───────────── */}
       <Section>
         <SectionHeading
@@ -392,7 +352,7 @@ export default function HomePage() {
               tone="dark"
               eyebrow="Why G-enov8"
               title={<>Strategy Meets Technology. <span className="text-brand">Innovation Meets Execution.</span></>}
-              description="Enterprise-grade thinking with SME-inclusive impact — consulting and technology delivery under one ecosystem, without the enterprise price tag."
+              description="Enterprise-grade thinking with SME-inclusive impact, without the enterprise price tag."
               className="mb-8"
             />
             <Reveal className="flex flex-wrap gap-3">

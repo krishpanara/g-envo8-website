@@ -58,42 +58,34 @@ export function AiCapabilityGrid({ tone = "light" }: { tone?: "light" | "dark" }
   )
 }
 
-/* ════════════════════ Four technology pillars ════════════════════ */
+/* ════════════════════ Technology expertise ════════════════════ */
 
 export function TechnologyPillars({ tone = "light" }: { tone?: "light" | "dark" }) {
   const dark = tone === "dark"
   return (
     <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {technologyPillars.map((p, i) => {
+      {technologyPillars.map((p) => {
         const Icon = p.icon
         return (
           <StaggerItem key={p.key}>
             <div
               className={cn(
-                "relative flex h-full flex-col overflow-hidden rounded-2xl p-6",
-                p.lead
-                  ? "bg-gradient-to-br from-brand to-brand-700 text-white shadow-[0_30px_60px_-30px_rgba(244,119,33,0.8)]"
-                  : dark
-                    ? "border border-white/10 bg-white/[0.04] text-white"
-                    : "border border-navy/10 bg-white text-navy"
+                "group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition duration-300 hover:-translate-y-1",
+                dark
+                  ? "border border-white/10 bg-white/[0.04] text-white hover:border-brand/40"
+                  : "border border-navy/10 bg-white text-navy hover:border-brand/30 hover:shadow-lg"
               )}
             >
-              {p.lead && <div className="bg-grid pointer-events-none absolute inset-0 opacity-40" />}
-              <div className="relative flex items-center justify-between">
-                <span
-                  className={cn(
-                    "flex size-11 items-center justify-center rounded-xl",
-                    p.lead ? "bg-white/20 text-white" : dark ? "bg-white/10 text-brand" : "bg-brand-50 text-brand"
-                  )}
-                >
-                  <Icon className="size-5" />
-                </span>
-                <span className={cn("text-[11px] font-semibold tracking-[0.16em] uppercase", p.lead ? "text-white/80" : dark ? "text-white/40" : "text-slate-400")}>
-                  {p.lead ? "Lead pillar" : `Pillar 0${i + 1}`}
-                </span>
-              </div>
+              <span
+                className={cn(
+                  "relative flex size-11 items-center justify-center rounded-xl transition group-hover:bg-brand group-hover:text-white",
+                  dark ? "bg-white/10 text-brand" : "bg-brand-50 text-brand"
+                )}
+              >
+                <Icon className="size-5" />
+              </span>
               <h3 className="relative mt-5 text-lg leading-snug font-bold">{p.title}</h3>
-              <p className={cn("relative mt-2 text-[15px] leading-relaxed", p.lead ? "text-white/85" : dark ? "text-white/60" : "text-slate-600")}>{p.description}</p>
+              <p className={cn("relative mt-2 text-[15px] leading-relaxed", dark ? "text-white/60" : "text-slate-600")}>{p.description}</p>
               <div className="relative mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-5">
                 {p.links.map((l) => (
                   <Link
@@ -101,7 +93,7 @@ export function TechnologyPillars({ tone = "light" }: { tone?: "light" | "dark" 
                     href={l.href}
                     className={cn(
                       "inline-flex items-center gap-1 text-sm font-semibold transition",
-                      p.lead ? "text-white hover:text-white/80" : "text-brand hover:text-brand-600"
+                      "text-brand hover:text-brand-600"
                     )}
                   >
                     {l.label} <ArrowUpRight className="size-3.5" />
@@ -190,8 +182,8 @@ export function EnterpriseAiSection() {
             </h2>
             <p className="mt-6 max-w-xl text-xl leading-relaxed text-slate-700">“{aiPositioning.statement}”</p>
             <p className="mt-4 max-w-xl leading-relaxed text-slate-600">
-              AI is our leading differentiator, delivered alongside the cloud, fintech, IoT and digital transformation expertise that makes it work in the real
-              world: practical, secure and governed.
+              Enterprise AI delivered with the cloud, fintech, IoT and digital transformation expertise that makes it work in the real world: practical,
+              secure and governed.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="brand" size="xl">
@@ -227,10 +219,10 @@ export function EnterpriseAiSection() {
 
         <div className="mt-20">
           <Reveal className="mb-8 max-w-3xl">
-            <h3 className="text-2xl font-extrabold text-navy sm:text-3xl">Four technology pillars. AI leads.</h3>
+            <h3 className="text-2xl font-extrabold text-navy sm:text-3xl">Technology Expertise for Modern Enterprises</h3>
             <p className="mt-3 text-slate-600">
-              Enterprise AI is our lead pillar. Cloud, digital platforms and emerging technologies remain core capabilities, so AI connects to the systems and
-              infrastructure your business runs on.
+              Helping organizations navigate digital transformation through practical technology solutions, intelligent automation, cloud optimization, and
+              enterprise innovation.
             </p>
           </Reveal>
           <TechnologyPillars />

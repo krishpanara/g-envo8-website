@@ -120,7 +120,7 @@ export function BusinessOutcomes({ tone = "white", id = "outcomes" }: { tone?: "
                 </ul>
 
                 <div className="mt-8 border-t border-white/10 pt-6">
-                  <p className="text-xs font-bold tracking-wider text-white/45 uppercase">Services & platforms</p>
+                  <p className="text-xs font-bold tracking-wider text-white/45 uppercase">Explore related solutions</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {o.links.map((l) => (
                       <Link

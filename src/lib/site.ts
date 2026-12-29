@@ -5,26 +5,25 @@
 export const site = {
   name: "G-enov8 Technologies",
   shortName: "G-enov8",
-  url: "https://www.genov8tech.io",
-  domain: "www.genov8tech.io",
+  url: "https://www.genov8tech.com",
+  domain: "www.genov8tech.com",
   positioning: "Enterprise Innovation. Made Accessible.",
   tagline: "Enterprise-Grade Solutions. Without the Enterprise Price Tag.",
   /** Supporting brand message (AI-forward positioning). */
   brandMessage: "Enterprise AI. Intelligent Technology. Accessible Innovation.",
   description:
-    "G-enov8 Technologies is an Enterprise AI and digital transformation partner. We help enterprises, financial institutions, government and SMEs adopt AI and intelligent automation, and modernize through cloud & FinOps, fintech and SaaS platforms. Enterprise-Grade Solutions. Without the Enterprise Price Tag.",
-  email: "connect@genov8tech.io",
-  executiveEmail: "reyna.genove@genov8tech.io",
+    "G-enov8 Technologies is a technology consulting and digital transformation company helping organizations modernize operations, improve efficiency and adopt innovative business solutions, including Enterprise AI. Enterprise-Grade Solutions. Without the Enterprise Price Tag.",
+  email: "connect@genov8tech.com",
   address: {
     line1: "Vireo, South Union Drive",
     line2: "Arca South, Taguig City",
     country: "Philippines",
     full: "Vireo, South Union Drive, Arca South, Taguig City, Philippines",
   },
-  // TODO: replace with the official company page URLs once confirmed.
+  responseTime: "Within 1–2 business days · Philippine Time (UTC+8)",
   social: {
-    linkedin: "https://www.linkedin.com/company/",
-    facebook: "https://www.facebook.com/",
+    linkedin: "https://www.linkedin.com/company/91388741/",
+    facebook: "https://www.facebook.com/profile.php?id=61571475913392",
   },
   // Static year avoids non-deterministic rendering under Cache Components.
   copyrightYear: 2026,

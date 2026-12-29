@@ -134,7 +134,7 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
-            itemListElement: all.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, ...(c.href ? { item: `https://www.genov8tech.io${c.href}` } : {}) })),
+            itemListElement: all.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, ...(c.href ? { item: `${site.url}${c.href}` } : {}) })),
           }),
         }}
       />

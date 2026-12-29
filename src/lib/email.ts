@@ -7,7 +7,7 @@ import type { InquiryPayload } from "@/lib/forms"
  *
  * Env:
  *   RESEND_API_KEY         — enables email sending (unset = emails skipped)
- *   INQUIRY_FROM_EMAIL     — verified sender, e.g. "G-enov8 Technologies <no-reply@genov8tech.io>"
+ *   INQUIRY_FROM_EMAIL     — verified sender, e.g. "G-enov8 Technologies <no-reply@genov8tech.com>"
  *   INQUIRY_NOTIFY_EMAIL   — team inbox(es), comma-separated (default: site.email)
  */
 type Lead = Partial<InquiryPayload> & { leadSegment: string; receivedAt: string }

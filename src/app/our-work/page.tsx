@@ -50,7 +50,7 @@ export default function OurWorkPage() {
       <Section id="portfolio">
         <SectionHeading
           eyebrow="Portfolio"
-          title="Business challenge → Solution → Implementation → Results."
+          title="Business challenge → Solution → Approach → Results."
           description="Every engagement follows a clear, outcome-driven structure."
         />
         <Reveal className="mb-10 rounded-2xl border border-brand/20 bg-brand-50 p-5 text-sm leading-relaxed text-navy sm:p-6">

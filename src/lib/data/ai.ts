@@ -56,7 +56,7 @@ export const aiCapabilities: AiCapability[] = [
     icon: BotMessageSquare,
     title: "Generative AI & Enterprise Knowledge Solutions",
     description: "Put your organization’s knowledge to work with secure, governed AI assistants.",
-    items: ["AI assistants", "Enterprise knowledge management", "Retrieval-augmented generation (RAG)", "Internal productivity tools"],
+    items: ["AI assistants", "Enterprise knowledge management", "Secure knowledge search", "Internal productivity tools"],
   },
   {
     key: "data",
@@ -83,7 +83,7 @@ export type TechnologyPillar = {
   lead?: boolean
 }
 
-/** Brand architecture: four technology pillars, led by Enterprise AI. */
+/** Technology expertise areas, shown without internal priority labels. */
 export const technologyPillars: TechnologyPillar[] = [
   {
     key: "ai",
@@ -94,7 +94,6 @@ export const technologyPillars: TechnologyPillar[] = [
       { label: "Enterprise AI services", href: "/services/enterprise-ai" },
       { label: "GEN AIQ", href: "/solutions/gen-aiq" },
     ],
-    lead: true,
   },
   {
     key: "cloud",
@@ -128,7 +127,7 @@ export const technologyPillars: TechnologyPillar[] = [
   },
 ]
 
-/** Partners page: AI technology partnerships, integration and joint commercialization. */
+/** Partners page: AI partnership options (kept high level). */
 export const aiPartnership = {
   title: "AI technology and solution partnerships",
   description:
@@ -136,15 +135,15 @@ export const aiPartnership = {
   models: [
     {
       title: "AI technology partnerships",
-      text: "Bring your AI models, platforms or tools to enterprise, government and SME clients through G-enov8 advisory and delivery.",
+      text: "Bring your AI platforms and tools to more enterprise, government and SME organizations, together with G-enov8.",
     },
     {
-      title: "AI solution integration",
-      text: "Integrate your AI capabilities with GEN AIQ, GEN Suite platforms and the enterprise systems our clients already run.",
+      title: "AI solution collaboration",
+      text: "Combine complementary capabilities to deliver more complete, practical AI solutions for organizations.",
     },
     {
-      title: "Joint commercialization",
-      text: "Package, position and take joint AI solutions to market, with shared go-to-market planning, pilots and client enablement.",
+      title: "New market opportunities",
+      text: "Explore new markets and client opportunities together, with clear roles and shared goals.",
     },
   ],
 } as const

@@ -1,6 +1,7 @@
 "use client"
 
 import { useId, useState } from "react"
+import Link from "next/link"
 import { ArrowRight, Check, Loader2 } from "lucide-react"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
@@ -57,7 +58,8 @@ export function NewsletterForm({ tone = "light", className }: { tone?: "light" |
         </button>
       </div>
       <p className={cn("mt-3 text-xs", dark ? "text-white/40" : "text-slate-500")}>
-        By subscribing you agree to receive occasional emails from G-enov8. Unsubscribe at any time.
+        By subscribing you agree to receive occasional emails from G-enov8 and to our{" "}
+        <Link href="/privacy" className="underline underline-offset-2 hover:text-brand">Privacy Notice</Link>. Unsubscribe at any time.
       </p>
     </form>
   )

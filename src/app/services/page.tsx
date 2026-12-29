@@ -41,14 +41,14 @@ export default function ServicesPage() {
       <Section tone="mist">
         <SectionHeading
           eyebrow="Our technology portfolio"
-          title="Four technology pillars. Enterprise AI leads."
-          description="AI is our leading differentiator. Cloud, digital platforms and emerging technologies remain core capabilities that make AI work across your business."
+          title="Technology Expertise for Modern Enterprises"
+          description="Helping organizations navigate digital transformation through practical technology solutions, intelligent automation, cloud optimization, and enterprise innovation."
         />
         <TechnologyPillars />
       </Section>
 
       <Section>
-        <SectionHeading eyebrow="Seven practices" title="Advisory and delivery practices built around business outcomes." />
+        <SectionHeading eyebrow="Advisory practices" title="Advisory services built around business outcomes." />
         <Stagger className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => {
             const Icon = s.icon
@@ -65,9 +65,6 @@ export default function ServicesPage() {
                     className="aspect-[16/9] shrink-0"
                     imageClassName="transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                   >
-                    <span className={`absolute top-4 left-4 rounded-full border px-3 py-1 text-[11px] font-semibold tracking-wide text-white uppercase backdrop-blur-md ${i === 0 ? "border-brand bg-brand" : "border-white/15 bg-navy-950/60"}`}>
-                      {i === 0 ? "Lead practice" : `Practice 0${i + 1}`}
-                    </span>
                     <span className="absolute bottom-4 left-4 flex size-11 items-center justify-center rounded-xl bg-brand text-white shadow-lg shadow-brand/30 [&_svg]:size-5">
                       <Icon />
                     </span>
@@ -87,7 +84,7 @@ export default function ServicesPage() {
       </Section>
 
       <Section tone="navy">
-        <SectionHeading tone="dark" eyebrow="How we engage" title="A clear, collaborative delivery methodology." align="center" />
+        <SectionHeading tone="dark" eyebrow="How we work" title="Our Approach to Client Success" align="center" />
         <ProcessSteps steps={engagementProcess} tone="dark" />
       </Section>
 

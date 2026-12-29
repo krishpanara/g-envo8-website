@@ -19,7 +19,7 @@ export default function ContactPage() {
     { icon: <Mail />, label: "Email", value: site.email, href: `mailto:${site.email}` },
     { icon: <Globe />, label: "Website", value: site.domain, href: site.url },
     { icon: <MapPin />, label: "Office", value: site.address.full },
-    { icon: <Clock />, label: "Response time", value: "Within two business days · Philippine Time (UTC+8)" },
+    { icon: <Clock />, label: "Response time", value: site.responseTime },
   ]
   return (
     <>

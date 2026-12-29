@@ -18,7 +18,7 @@ export const outcomesIntro = {
   eyebrow: "What we help you do",
   title: "Start with your business challenge. We bring the right technology.",
   description:
-    "AI, cloud, FinOps, IoT, fintech, automation and Web3 are not a menu of separate technologies. At G-enov8 they are integrated answers to five business priorities.",
+    "Whatever your priority, we help you find the right technology, from AI and automation to cloud, FinOps, IoT, fintech and Web3, applied where it creates real business value.",
 }
 
 export const businessOutcomes: BusinessOutcome[] = [

@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
       { source: "/services/ai-data-automation", destination: "/services/enterprise-ai", permanent: true },
       { source: "/solutions/gen-suite", destination: "/solutions#gen-suite", permanent: true },
       { source: "/about", destination: "/about-us", permanent: true },
+      { source: "/insights/consulting-and-saas-together", destination: "/insights/turning-strategy-into-results", permanent: true },
     ]
   },
 }

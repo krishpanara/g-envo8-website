@@ -119,9 +119,9 @@ export const products: Product[] = [
     ],
     features: [
       { title: "AI readiness & use-case portfolio", description: "Score readiness across data, skills, process and governance, then rank use cases by value and feasibility." },
-      { title: "Enterprise knowledge assistants", description: "Secure assistants that answer questions from your approved policies, manuals and documents using retrieval-augmented generation." },
+      { title: "Enterprise knowledge assistants", description: "Secure assistants that answer questions from your approved policies, manuals and documents, with source references." },
       { title: "Intelligent document processing", description: "Extract, classify and validate information from forms, invoices, applications and correspondence." },
-      { title: "Workflow automation", description: "Design automations that combine AI, business rules and human review for high-volume processes." },
+      { title: "Workflow automation", description: "Automate high-volume processes, with human review where it matters." },
       { title: "AI-assisted insights & reporting", description: "Summaries, trend explanations and narrative reports on top of operational data." },
       { title: "Governance & adoption tracking", description: "Role-based access, approvals, usage monitoring, audit trails and adoption metrics across teams." },
     ],

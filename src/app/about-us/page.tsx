@@ -4,7 +4,7 @@ import { ArrowRight, Eye, Flag, Quote } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal"
 import { CtaBanner, PageHero, Section, SectionHeading } from "@/components/sections/primitives"
-import { businessStructure, differentiators, mission, vision } from "@/lib/data/company"
+import { solutionAreas, differentiators, mission, vision } from "@/lib/data/company"
 import { ctas, site } from "@/lib/site"
 import { AccessibleInnovation, EnterpriseQuality, PartnershipPromise } from "@/components/sections/trust"
 import { Illustration } from "@/components/sections/illustration"
@@ -13,7 +13,7 @@ import { TechnologyPillars } from "@/components/sections/enterprise-ai"
 export const metadata: Metadata = {
   title: "About Us — Bridging Enterprise Transformation and Inclusive Digital Growth",
   description:
-    "G-enov8 Technologies is an Enterprise AI and digital transformation partner: a technology consulting, systems design and SaaS solutions company based in Taguig City, Philippines, serving enterprises, institutions, government and SMEs.",
+    "G-enov8 Technologies is a technology consulting and digital transformation company based in Taguig City, Philippines, helping enterprises, financial institutions, government agencies, cooperatives and SMEs modernize and grow.",
   alternates: { canonical: "/about-us" },
 }
 
@@ -24,7 +24,7 @@ export default function AboutPage() {
         crumbs={[{ label: "About Us" }]}
         eyebrow="About G-enov8"
         title={<>Bridging Enterprise Transformation and <span className="text-gradient-brand">Inclusive Digital Growth.</span></>}
-        description="An Enterprise AI and digital transformation partner: technology consulting, systems design and SaaS solutions that make enterprise innovation accessible."
+        description="A technology consulting and digital transformation company making enterprise-grade innovation more accessible, practical and sustainable."
         actions={
           <>
             <Button asChild variant="brand" size="xl"><Link href="/partners#apply">Partner With G-enov8 <ArrowRight /></Link></Button>
@@ -42,36 +42,30 @@ export default function AboutPage() {
             <p className="mt-3 font-heading text-lg font-semibold text-brand">{site.brandMessage}</p>
             <div className="mt-6 space-y-5 text-lg leading-relaxed text-slate-600">
               <p>
-                G-enov8 Technologies is a next-generation technology consulting, systems design and SaaS solutions company, and an{" "}
-                <strong className="font-semibold text-navy">Enterprise AI &amp; Digital Transformation Partner</strong>.
+                G-enov8 Technologies is a technology consulting and digital transformation company helping organizations modernize operations, improve
+                efficiency, and adopt innovative business solutions.
               </p>
               <p>
-                We help organizations adopt, integrate and maximize the value of artificial intelligence, automation and emerging technologies through strategic
-                consulting, intelligent platforms and practical business solutions.
+                We support enterprises, financial institutions, government agencies, cooperatives, and SMEs through strategic technology advisory,
+                implementation, and ongoing support.
               </p>
               <p>
-                We help enterprises, financial institutions, government agencies, cooperatives and SMEs accelerate digital transformation through practical,
-                scalable and future-ready technology.
-              </p>
-              <p>
-                We bridge enterprise innovation and inclusive economic growth through expertise in Enterprise AI and intelligent automation, technology
-                governance, FinOps, cloud optimization, digital payments and Web3 readiness — delivering enterprise-grade solutions without the excessive cost and complexity
-                traditionally associated with enterprise technology.
+                Our mission is to make enterprise-grade innovation more accessible, practical, and sustainable.
               </p>
             </div>
           </Reveal>
           <Reveal delay={0.15} className="grid grid-cols-2 gap-4">
             <Illustration
               src="/images/about/overview.webp"
-              alt="Illustration of G-enov8’s connected advisory, technology and growth capabilities"
+              alt="Illustration of G-enov8 technology capabilities"
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="col-span-2 aspect-[16/9] rounded-3xl ring-1 ring-navy/10"
             />
             {[
-              { k: "Advise", v: "Strategy, governance & transformation" },
-              { k: "Design", v: "Architecture, systems & roadmaps" },
-              { k: "Develop", v: "SaaS, software & integrations" },
-              { k: "Support", v: "Implementation, PMO & optimization" },
+              { k: "Advise", v: "Technology strategy & transformation advisory" },
+              { k: "Design", v: "Solutions shaped around your goals" },
+              { k: "Develop", v: "Software, platforms & digital solutions" },
+              { k: "Support", v: "Implementation & ongoing support" },
             ].map((x, i) => (
               <div key={x.k} className={`rounded-3xl p-6 ${i === 0 || i === 3 ? "bg-navy text-white" : "border border-navy/10 bg-mist"}`}>
                 <p className={`font-heading text-3xl font-extrabold ${i === 0 || i === 3 ? "text-brand" : "text-navy"}`}>{x.k}</p>
@@ -132,26 +126,26 @@ export default function AboutPage() {
       <Section tone="mist">
         <SectionHeading
           eyebrow="Our technology portfolio"
-          title="Four technology pillars. Enterprise AI leads."
-          description="AI is our leading differentiator, while cloud, digital platforms and emerging technologies remain the complementary capabilities that make it work."
+          title="Technology Expertise for Modern Enterprises"
+          description="Helping organizations navigate digital transformation through practical technology solutions, intelligent automation, cloud optimization, and enterprise innovation."
         />
         <TechnologyPillars />
       </Section>
 
-      {/* Business structure */}
+      {/* Solutions overview */}
       <Section>
         <SectionHeading
-          eyebrow="Our business structure"
-          title="Three integrated teams. One accountable partner."
-          description="Advisory, engineering and growth teams work as one — so strategy, technology and impact stay connected."
+          eyebrow="What we offer"
+          title="Comprehensive Technology Solutions. One Trusted Partner."
+          description="From strategic technology advisory to implementation and ongoing support, G-enov8 helps organizations navigate digital transformation with confidence."
         />
         <Stagger className="grid gap-5 lg:grid-cols-3">
-          {businessStructure.map((p, i) => (
+          {solutionAreas.map((p, i) => (
             <StaggerItem key={p.title}>
               <div className="h-full overflow-hidden rounded-3xl border border-navy/10 bg-white">
                 <div className={`p-7 ${i === 1 ? "bg-brand text-white" : "bg-navy text-white"}`}>
-                  <p className="font-heading text-sm font-semibold tracking-widest opacity-70">TEAM 0{i + 1}</p>
-                  <h3 className="mt-2 text-2xl font-bold">{p.title}</h3>
+                  <h3 className="text-2xl font-bold">{p.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed opacity-80">{p.description}</p>
                 </div>
                 <ul className="divide-y divide-navy/5 p-3">
                   {p.items.map((it) => (
@@ -194,7 +188,7 @@ export default function AboutPage() {
               to SMEs and communities.
             </p>
             <p className="mt-6 leading-relaxed text-slate-600">
-              As Chief Executive Officer, Reyna Genove leads G-enov8 Technologies’ strategy across consulting, SaaS and digital inclusion, guiding the
+              As Chief Executive Officer, Reyna Genove leads G-enov8 Technologies’ strategy and direction, guiding the
               company’s vision to become the Philippines’ most trusted bridge between enterprise transformation and inclusive digital growth.
             </p>
             {/* Executive biography, background and credentials to be supplied by G-enov8 — do not add unverified details. */}

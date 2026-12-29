@@ -39,7 +39,7 @@ export const services: Service[] = [
     summary: "Turn artificial intelligence into practical, governed business value.",
     heroHeadline: "Make your business smarter with Enterprise AI.",
     description:
-      "G-enov8 combines strategic technology consulting, enterprise AI and intelligent automation with advanced software engineering to help businesses transform operations, unlock insights and scale smarter.",
+      "G-enov8 helps organizations transform operations, unlock insights and scale smarter with practical, secure and well-governed enterprise AI and intelligent automation.",
     challenges: [
       "Unclear where AI will create real business value",
       "Data that is fragmented, inconsistent or inaccessible",
@@ -51,7 +51,7 @@ export const services: Service[] = [
     capabilities: [
       { title: "Enterprise AI strategy & advisory", description: "AI readiness assessments, AI roadmaps, use-case identification, adoption strategy and governance." },
       { title: "AI-powered business automation", description: "Intelligent workflows, document processing, customer service automation and operational efficiency." },
-      { title: "Generative AI & enterprise knowledge", description: "AI assistants, enterprise knowledge management, retrieval-augmented generation (RAG) and internal productivity tools." },
+      { title: "Generative AI & enterprise knowledge", description: "AI assistants, enterprise knowledge management, secure knowledge search and internal productivity tools." },
       { title: "AI & data intelligence", description: "Predictive analytics, decision intelligence, business insights and intelligent reporting." },
       { title: "AI integration & development", description: "Custom AI solutions, API integration, enterprise application integration and AI-enabled digital platforms." },
       { title: "Responsible AI governance", description: "Policies, human review, privacy and security controls, and monitoring for compliant, trustworthy AI." },
@@ -260,7 +260,7 @@ export const services: Service[] = [
     summary: "Enable digitization, payments and business growth.",
     heroHeadline: "Help small businesses digitize, get paid and grow sustainably.",
     description:
-      "We design and run SME digital acceleration programs with partners, cooperatives and institutions — combining business digitization, e-payment adoption, financial literacy and marketplace access to create inclusive growth.",
+      "We help institutions, cooperatives and partners run SME digital acceleration programs that help small businesses digitize, accept digital payments, build financial capability and reach new markets.",
     challenges: [
       "SMEs operating on cash and manual records",
       "Limited access to affordable digital tools and training",
@@ -292,11 +292,11 @@ export const services: Service[] = [
 export const getService = (slug: string) => services.find((s) => s.slug === slug)
 
 export const engagementProcess = [
-  { step: "01", title: "Discover", description: "Understand your objectives, constraints and current state through workshops and assessments." },
-  { step: "02", title: "Assess", description: "Diagnose gaps and opportunities, quantify value and define success measures." },
-  { step: "03", title: "Design", description: "Co-create the target state, roadmap, business case and governance model." },
-  { step: "04", title: "Implement", description: "Deliver solutions, integrations and change management in focused increments." },
-  { step: "05", title: "Optimize", description: "Measure outcomes, refine and scale what works — with ongoing support." },
+  { step: "01", title: "Discover", description: "Understand your objectives, challenges and current situation." },
+  { step: "02", title: "Assess", description: "Identify opportunities, priorities and what success looks like." },
+  { step: "03", title: "Design", description: "Shape the recommended solution and a practical roadmap." },
+  { step: "04", title: "Implement", description: "Deliver the solution and support your teams through adoption." },
+  { step: "05", title: "Optimize", description: "Measure results and keep improving, with ongoing support." },
 ]
 
 export const flagshipPackages = [

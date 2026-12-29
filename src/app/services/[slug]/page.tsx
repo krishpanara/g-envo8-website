@@ -177,7 +177,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
       {/* Engagement */}
       <Section tone="mist">
-        <SectionHeading eyebrow="Engagement methodology" title="How we deliver." align="center" />
+        <SectionHeading eyebrow="How we work" title="Our Approach to Client Success" align="center" />
         <ProcessSteps steps={engagementProcess} />
       </Section>
 
@@ -188,28 +188,17 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <div>
               <SectionHeading
                 tone="dark"
-                eyebrow="Related technology solutions"
-                title={<>Put recommendations into action with <span className="text-brand">{relatedProducts.map((p) => p.name).join(", ")}</span>.</>}
-                description="Our consulting practices connect directly to G-enov8 platforms — so insights become everyday operating capability."
+                eyebrow="Solutions & products"
+                title="Technology Solutions for Modern Enterprises"
+                description="Explore intelligent business solutions designed to improve operational efficiency, enhance decision-making, and support digital transformation."
                 className="mb-8"
               />
-              <div className="grid gap-3">
-                {relatedProducts.map((p) => {
-                  const PIcon = p.icon
-                  return (
-                    <Link key={p.slug} href={`/solutions/${p.slug}`} className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-brand/40 hover:bg-white/[0.06]">
-                      <span className="flex size-11 items-center justify-center rounded-xl bg-brand/15 text-brand"><PIcon className="size-5" /></span>
-                      <span className="flex-1">
-                        <span className="block font-bold text-white">{p.name}</span>
-                        <span className="block text-sm text-white/55">{p.category}</span>
-                      </span>
-                      <ArrowRight className="size-5 text-white/30 transition group-hover:translate-x-1 group-hover:text-brand" />
-                    </Link>
-                  )
-                })}
-              </div>
+              <Reveal className="flex flex-wrap gap-3">
+                <Button asChild variant="brand" size="xl"><Link href="/solutions">Explore Our Solutions <ArrowRight /></Link></Button>
+                <Button asChild variant="outline-light" size="xl"><Link href="/get-started/product-demo">Request a Product Demo</Link></Button>
+              </Reveal>
             </div>
-            <ProductMockup name={lead.name} mockup={lead.mockup} />
+            <ProductMockup name="Business dashboard" mockup={lead.mockup} />
           </div>
         </Section>
       )}
@@ -221,7 +210,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <p className="eyebrow"><span className="h-px w-6 bg-brand" />Request a consultation</p>
             <h2 className="mt-4 text-3xl font-extrabold text-navy sm:text-4xl">Let’s discuss your {service.shortTitle.toLowerCase()} priorities.</h2>
             <p className="mt-4 text-lg text-slate-600">Share a few details and a G-enov8 specialist will reach out to schedule a consultation at a time that suits your time zone.</p>
-            <CheckList className="mt-8" items={["No-obligation initial consultation", "Response within two business days", "Philippine and international clients welcome"]} />
+            <CheckList className="mt-8" items={["No-obligation initial consultation", "Response within 1–2 business days", "Philippine and international clients welcome"]} />
           </Reveal>
           <Reveal delay={0.1} className="rounded-3xl border border-navy/10 bg-white p-6 shadow-[0_30px_60px_-30px_rgba(23,35,52,0.25)] sm:p-10">
             <InquiryForm variant="consultation" defaultInquiryType={isAi ? "Enterprise AI consultation" : "Consulting services"} defaultInterest={service.title} submitLabel="Request a Consultation" />

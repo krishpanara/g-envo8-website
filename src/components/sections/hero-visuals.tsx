@@ -143,9 +143,9 @@ export function AnimatedHeadline({ parts }: { parts: { text: string; highlight?:
             const i = idx++
             return (
               <Fragment key={i}>
-              <span className="-mb-[0.14em] inline-block overflow-hidden pb-[0.14em] align-bottom">
+              <span className="-mb-[0.22em] inline-block overflow-hidden pb-[0.22em] align-bottom">
                 <motion.span
-                  className={p.highlight ? "text-gradient-brand inline-block" : "inline-block"}
+                  className={p.highlight ? "text-gradient-brand -mb-[0.2em] inline-block pb-[0.2em]" : "inline-block"}
                   initial={{ y: "110%" }}
                   animate={{ y: 0 }}
                   transition={{ duration: 0.7, delay: 0.1 + i * 0.06, ease: [0.21, 0.47, 0.32, 0.98] }}

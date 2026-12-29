@@ -18,7 +18,7 @@ export function ProductMockup({ name, mockup, className, compact }: { name: stri
           <span className="size-2.5 rounded-full bg-[#ff5f57]" />
           <span className="size-2.5 rounded-full bg-[#febc2e]" />
           <span className="size-2.5 rounded-full bg-[#28c840]" />
-          <div className="ml-3 flex-1 truncate rounded-md bg-white/5 px-3 py-1 text-[11px] text-white/40">app.genov8tech.io/{name.toLowerCase().replace(/\s+/g, "-")}</div>
+          <div className="ml-3 flex-1 truncate rounded-md bg-white/5 px-3 py-1 text-[11px] text-white/40">{name} · illustrative</div>
         </div>
 
         <div className="flex">

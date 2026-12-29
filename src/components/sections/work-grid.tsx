@@ -69,7 +69,7 @@ export function WorkGrid({ items, categories, productNames }: { items: WorkItem[
               <div className="grid flex-1 gap-0 sm:grid-cols-2">
                 <Block step="01" title="Business challenge" text={w.challenge} />
                 <Block step="02" title="G-enov8 solution" text={w.solution} />
-                <Block step="03" title="Implementation" list={w.implementation} />
+                <Block step="03" title="Our approach" list={w.implementation} />
                 <Block step="04" title="Results" list={w.results} accent />
               </div>
               <div className="flex flex-wrap items-center gap-2 border-t border-navy/5 px-7 py-5">
